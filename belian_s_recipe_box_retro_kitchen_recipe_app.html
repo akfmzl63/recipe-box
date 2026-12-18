@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belian's Recipe Box - 1950s Retro Kitchen UI</title>
+  <!-- 앱 아이콘(SVG 파비콘 / 모바일 홈 화면 아이콘) & PWA 기본 설정 -->
+  <meta name="theme-color" content="#FAF5E8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Belian's Box">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF5E8' stroke='%233D2B1F' stroke-width='8'/%3E%3Crect x='14' y='14' width='72' height='72' rx='14' fill='%23F9E076' stroke='%233D2B1F' stroke-width='4'/%3E%3Ccircle cx='38' cy='62' r='13' fill='%23D9383A' stroke='%233D2B1F' stroke-width='4'/%3E%3Ccircle cx='62' cy='62' r='13' fill='%23D9383A' stroke='%233D2B1F' stroke-width='4'/%3E%3Cpath d='M38 49 Q46 28 56 26 Q60 36 62 49' fill='none' stroke='%232E7D32' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M52 24 Q64 16 70 24 Q62 30 52 24Z' fill='%232E7D32' stroke='%233D2B1F' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF5E8' stroke='%233D2B1F' stroke-width='8'/%3E%3Crect x='14' y='14' width='72' height='72' rx='14' fill='%23F9E076' stroke='%233D2B1F' stroke-width='4'/%3E%3Ccircle cx='38' cy='62' r='13' fill='%23D9383A' stroke='%233D2B1F' stroke-width='4'/%3E%3Ccircle cx='62' cy='62' r='13' fill='%23D9383A' stroke='%233D2B1F' stroke-width='4'/%3E%3Cpath d='M38 49 Q46 28 56 26 Q60 36 62 49' fill='none' stroke='%232E7D32' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M52 24 Q64 16 70 24 Q62 30 52 24Z' fill='%232E7D32' stroke='%233D2B1F' stroke-width='2'/%3E%3C/svg%3E">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (Retro Serif), Shrikhand (Display), Noto Sans KR & Jua (Korean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Shrikhand&display=swap" rel="stylesheet">
+  
+  <style>
+    /* 1. 4가지 레트로 키친 테마 CSS 변수 팔레트 */
+    :root,
+    .theme-default {
+      --cream-bg: #FAF5E8;
+      --dark-brown: #3D2B1F;
+      --pastel-mint: #A8D8B9;
+      --butter-yellow: #F9E076;
+      --cherry-red: #D9383A;
+      --paper-cream: #FFFDF7;
+      --line-note: rgba(168, 216, 185, 0.5);
+      --grid-line: rgba(168, 216, 185, 0.35);
+      --gingham-tint: rgba(217, 56, 58, 0.24);
+      --gingham-dark: rgba(217, 56, 58, 0.52);
+    }
+
+    .theme-choco-mint {
+      --cream-bg: #5A3828;
+      --dark-brown: #24120A;
+      --pastel-mint: #5CE1D2;
+      --butter-yellow: #98F0E4;
+      --cherry-red: #38D2C2;
+      --paper-cream: #FFFDF9;
+      --line-note: rgba(92, 225, 210, 0.36);
+      --grid-line: rgba(92, 225, 210, 0.24);
+      --gingham-tint: rgba(92, 225, 210, 0.34);
+      --gingham-dark: rgba(56, 210, 194, 0.48);
+    }
+
+    .theme-cherry-cream-soda {
+      --cream-bg: #EEF9F3;
+      --dark-brown: #361F26;
+      --pastel-mint: #C6EEDB;
+      --butter-yellow: #F9E5EC;
+      --cherry-red: #D93848;
+      --paper-cream: #F7FCF9;
+      --line-note: rgba(130, 204, 172, 0.45);
+      --grid-line: rgba(130, 204, 172, 0.35);
+      --gingham-tint: rgba(217, 56, 72, 0.16);
+      --gingham-dark: rgba(217, 56, 72, 0.36);
+    }
+
+    .theme-diner-peach {
+      --cream-bg: #FDF5EC;
+      --dark-brown: #362822;
+      --pastel-mint: #7EC8C3;
+      --butter-yellow: #FFC59A;
+      --cherry-red: #E06D63;
+      --paper-cream: #FFFDF9;
+      --line-note: rgba(255, 197, 154, 0.52);
+      --grid-line: rgba(126, 200, 195, 0.34);
+      --gingham-tint: rgba(255, 197, 154, 0.42);
+      --gingham-dark: rgba(224, 109, 99, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #E6DEC8;
+      background-image: radial-gradient(#3D2B1F 1px, transparent 1px);
+      background-size: 20px 20px;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--dark-brown);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* 타이포그래피 유틸리티 */
+    .font-retro-display {
+      font-family: 'Shrikhand', 'Jua', cursive;
+    }
+    .font-retro-serif {
+      font-family: 'Fraunces', serif;
+    }
+    .font-retro-kr {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+    }
+
+    /* 모바일 디바이스 프레임 */
+    .mobile-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      max-height: 880px;
+      background-color: var(--cream-bg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 480px) {
+      .mobile-frame {
+        height: 92vh;
+        border: 4px solid var(--dark-brown);
+        border-radius: 36px;
+        box-shadow: 12px 12px 0px var(--dark-brown);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      /* 크게보기(전체화면 에디터) 모드 활성화 시 프레임 확장 */
+      .mobile-frame.expanded-editor {
+        max-width: 960px;
+        width: 95vw;
+        height: 94vh;
+        max-height: 960px;
+        border-radius: 28px;
+      }
+    }
+
+    /* 모바일 뷰포트에서도 크게보기 모드 시 전체 화면 꽉 채우기 */
+    .mobile-frame.expanded-editor {
+      max-width: 960px;
+      width: 100%;
+    }
+    /* 메인 화면 배경: 테마 크림 바탕 + 주방 타일 격자 무늬 */
+    .kitchen-tile-bg {
+      background-color: var(--cream-bg);
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 2px, transparent 2px),
+        linear-gradient(to bottom, var(--grid-line) 2px, transparent 2px);
+      background-size: 32px 32px;
+      transition: background-color 0.2s ease;
+    }
+
+    /* 상단 헤더: 테마 깅엄 체크 패턴 */
+    .gingham-header {
+      background-color: var(--paper-cream);
+      background-image: 
+        linear-gradient(90deg, var(--gingham-tint) 50%, transparent 50%),
+        linear-gradient(var(--gingham-tint) 50%, transparent 50%),
+        linear-gradient(90deg, var(--gingham-dark) 50%, transparent 50%),
+        linear-gradient(var(--gingham-dark) 50%, transparent 50%);
+      background-size: 26px 26px;
+      border-bottom: 3px solid var(--dark-brown);
+    }
+
+    /* 네오 브루탈리즘 카드, 버튼, 입력창 스타일 */
+    .retro-box {
+      border: 2px solid var(--dark-brown);
+      box-shadow: 4px 4px 0px var(--dark-brown);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .retro-box-sm {
+      border: 2px solid var(--dark-brown);
+      box-shadow: 2px 2px 0px var(--dark-brown);
+    }
+    .retro-input {
+      border: 2px solid var(--dark-brown);
+      box-shadow: 3px 3px 0px var(--dark-brown);
+      background-color: #FFFDF7;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .retro-input:focus {
+      outline: none;
+      background-color: #FFF9DC;
+    }
+    .retro-btn {
+      border: 2px solid var(--dark-brown);
+      box-shadow: 4px 4px 0px var(--dark-brown);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .retro-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--dark-brown);
+    }
+    .retro-btn-sm {
+      border: 2px solid var(--dark-brown);
+      box-shadow: 2px 2px 0px var(--dark-brown);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      cursor: pointer;
+    }
+    .retro-btn-sm:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 0.5px 0.5px 0px var(--dark-brown);
+    }
+    .retro-card-hover:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--dark-brown);
+    }
+    .retro-card-hover:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--dark-brown);
+    }
+
+    /* 물리적 서류철 견출지(인덱스 탭) 스타일 */
+    .index-tab {
+      border: 2px solid var(--dark-brown);
+      border-bottom: none;
+      border-radius: 13px 13px 0 0;
+      position: relative;
+      transition: all 0.15s ease;
+      box-shadow: 2px -1px 0px rgba(61, 43, 31, 0.15);
+      white-space: nowrap;
+    }
+    .index-tab.active {
+      transform: translateY(-4px);
+      z-index: 10;
+      padding-bottom: 10px;
+    }
+
+    /* 상세 화면 & 작성 모달: 모조지(줄노트/인덱스 카드) 텍스처 */
+    .vintage-index-card {
+      background-color: var(--paper-cream);
+      background-image: 
+        linear-gradient(to bottom, transparent 31px, var(--line-note) 32px);
+      background-size: 100% 32px;
+      position: relative;
+    }
+    /* 인덱스 카드 상단 빨간 이중선 */
+    .index-card-top-rule {
+      border-bottom: 2px solid #D9383A;
+      position: relative;
+    }
+    .index-card-top-rule::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 1.5px;
+      background-color: #D9383A;
+    }
+
+    /* 재료 체크박스 & 형광펜 취소선 애니메이션 */
+    .highlighter-strike {
+      position: relative;
+      display: inline;
+      transition: color 0.25s ease;
+    }
+    .highlighter-strike::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 14%;
+      bottom: 8%;
+      background-color: var(--butter-yellow);
+      z-index: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 4px;
+    }
+    .highlighter-strike.mint::before {
+      background-color: var(--pastel-mint);
+    }
+    .highlighter-strike::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 52%;
+      height: 2.5px;
+      background-color: var(--cherry-red);
+      z-index: 2;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.25s ease 0.08s;
+      border-radius: 2px;
+    }
+    .ingredient-checked .highlighter-strike::before,
+    .ingredient-checked .highlighter-strike::after {
+      transform: scaleX(1);
+    }
+    .ingredient-checked .highlighter-strike {
+      color: #6B5344;
+    }
+
+    /* 레트로 계기판 스타일 배지 펄스 */
+    @keyframes scalePop {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .scale-pop {
+      animation: scalePop 0.25s ease-out;
+    }
+
+    /* 스크롤바 커스텀 */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(61, 43, 31, 0.35);
+      border-radius: 999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .sticker-badge {
+      filter: drop-shadow(2px 2px 0px #3D2B1F);
+    }
+
+    /* 화면 전환 트랜지션 */
+    .view-transition {
+      animation: cardSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes cardSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 줄노트 텍스트에어리어 스타일 */
+    .lined-textarea {
+      background-color: var(--paper-cream);
+      background-image: linear-gradient(to bottom, transparent 27px, var(--line-note) 28px);
+      background-size: 100% 28px;
+      line-height: 28px;
+      padding-top: 2px;
+    }
+
+    /* 테마 스위처 칩 버튼 */
+    .theme-chip {
+      border: 2px solid var(--dark-brown);
+      box-shadow: 2px 2px 0px var(--dark-brown);
+      background-color: var(--paper-cream);
+      color: var(--dark-brown);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .theme-chip.active {
+      background-color: var(--butter-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--dark-brown);
+    }
+  </style>
+</head>
+<body class="theme-default">
+
+  <!-- 모바일 앱 컨테이너 -->
+  <div class="mobile-frame" id="app-frame">
+    
+    <!-- ==================== 1. 메인 화면 (RECIPE BOX LIST) ==================== -->
+    <div id="main-view" class="flex flex-col h-full kitchen-tile-bg">
+      
+      <!-- 상단 깅엄 체크 헤더 -->
+      <header class="gingham-header px-3.5 pt-3.5 pb-3 relative shrink-0">
+        
+        <!-- 상단 바: 좌측 체리 스티커 + 우측 '+ 새 레시피 카드 쓰기' 버튼 -->
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-1.5">
+            <span class="sticker-badge text-lg leading-none" aria-hidden="true">🍒</span>
+            <span class="font-retro-serif text-[11px] font-bold tracking-wider uppercase bg-[#FFFDF7] px-2 py-0.5 rounded-full border-2 border-[#3D2B1F]">
+              1950s Diner Edition
+            </span>
+          </div>
+
+          <!-- + 새 레시피 카드 쓰기 버튼 -->
+          <button id="open-create-btn" class="retro-btn bg-[#F9E076] hover:bg-[#ffe885] text-[#3D2B1F] px-3 py-1.5 rounded-xl font-retro-kr text-xs flex items-center gap-1 font-bold">
+            <span class="bg-[#D9383A] text-white w-4 h-4 rounded-full inline-flex items-center justify-center text-xs border border-[#3D2B1F]">+</span>
+            <span>새 레시피 카드 쓰기</span>
+          </button>
+        </div>
+
+        <!-- 로고 배지 타이틀 -->
+        <div class="flex flex-col items-center justify-center mb-2.5">
+          <div class="bg-[var(--paper-cream)] retro-box px-4 py-1.5 rounded-2xl transform -rotate-1 text-center relative w-full max-w-[320px]">
+            <h1 class="font-retro-display text-xl sm:text-2xl text-[var(--dark-brown)] tracking-wide leading-tight">
+              Belian's Recipe Box
+            </h1>
+            <p class="font-retro-kr text-[11px] text-[var(--cherry-red)] mt-0.5">
+              ★ 빈티지 키친 레시피 &amp; 즉석 계량 계산기 ★
+            </p>
+          </div>
+        </div>
+
+        <!-- 4가지 레트로 테마 스위처 -->
+        <div id="theme-switcher" class="flex items-center justify-center gap-1.5 flex-wrap mb-2.5" aria-label="테마 색상 선택">
+          <button type="button" data-theme="theme-default" class="theme-chip active px-2 py-0.5 rounded-full font-retro-kr text-[10px]">
+            🍒 기본모드
+          </button>
+          <button type="button" data-theme="theme-choco-mint" class="theme-chip px-2 py-0.5 rounded-full font-retro-kr text-[10px]">
+            🍫 초코민트
+          </button>
+          <button type="button" data-theme="theme-cherry-cream-soda" class="theme-chip px-2 py-0.5 rounded-full font-retro-kr text-[10px]">
+            🍨 체리크림소다
+          </button>
+          <button type="button" data-theme="theme-diner-peach" class="theme-chip px-2 py-0.5 rounded-full font-retro-kr text-[10px]">
+            🍑 다이너피치
+          </button>
+        </div>
+
+        <!-- 검색창 -->
+        <div class="relative">
+          <input 
+            type="text" 
+            id="search-input"
+            placeholder="레시피 또는 재료 검색 (예: 밀가루, 팬케이크, 쿠키)..." 
+            class="w-full retro-input rounded-xl py-2 pl-9 pr-8 text-xs font-bold text-[#3D2B1F] placeholder-[#8C7362]"
+          />
+          <svg class="w-4 h-4 text-[#3D2B1F] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+          </svg>
+          <button id="clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#D9383A] px-1 cursor-pointer">✕</button>
+        </div>
+      </header>
+
+      <!-- 서류철 견출지(인덱스 탭) 카테고리 영역 -->
+      <nav class="px-3 pt-3 flex items-end gap-1 border-b-2 border-[#3D2B1F] bg-[#FAF5E8]/90 shrink-0 overflow-x-auto no-scrollbar" id="category-tabs">
+        <!-- JS로 탭 버튼 동적 생성 -->
+      </nav>
+
+      <!-- 레시피 카드 상자 리스트 영역 -->
+      <main class="flex-1 overflow-y-auto custom-scroll p-3.5 space-y-3.5" id="recipe-list-container">
+        <!-- JS로 레시피 인덱스 카드 동적 렌더링 -->
+      </main>
+
+      <!-- 하단 미니 상태바 + 백업/복원 버튼 -->
+      <footer class="px-3 py-2 bg-[#FFFDF7] border-t-2 border-[#3D2B1F] flex items-center justify-between gap-2 text-xs font-retro-kr shrink-0">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#A8D8B9] border border-[#3D2B1F] shrink-0"></span>
+          <span id="card-count-label" class="truncate">총 5장의 빈티지 레시피 카드</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="export-backup-btn" type="button" class="retro-btn-sm bg-[#F9E076] hover:bg-[#ffe885] text-[#3D2B1F] px-2 py-0.5 rounded-lg text-[10px]" title="내 레시피를 파일로 백업">
+            💾 백업
+          </button>
+          <button id="import-backup-btn" type="button" class="retro-btn-sm bg-[#A8D8B9] hover:brightness-105 text-[#3D2B1F] px-2 py-0.5 rounded-lg text-[10px]" title="백업 파일에서 레시피 복원">
+            📂 복원
+          </button>
+          <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" />
+        </div>
+      </footer>
+    </div>
+
+
+    <!-- ==================== 2. 상세 화면 (VINTAGE INDEX CARD + BAKER'S INSTANT SCALER) ==================== -->
+    <div id="detail-view" class="hidden flex-col h-full kitchen-tile-bg view-transition">
+      
+      <!-- 상세 상단 네비게이션 바 -->
+      <div class="px-3.5 py-2.5 bg-[var(--butter-yellow)] border-b-2 border-[var(--dark-brown)] flex items-center justify-between shrink-0">
+        <button id="back-btn" class="retro-btn bg-[var(--paper-cream)] px-3 py-1.5 rounded-xl flex items-center gap-1 text-xs font-retro-kr text-[var(--dark-brown)]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          카드 상자로
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <span id="detail-card-no" class="bg-[var(--dark-brown)] text-[var(--paper-cream)] text-[11px] font-retro-serif px-2.5 py-1 rounded-full">
+            CARD #01
+          </span>
+          <!-- 기존 레시피 수정 버튼 -->
+          <button id="edit-recipe-btn" class="retro-btn-sm bg-[var(--pastel-mint)] text-[var(--dark-brown)] px-2.5 py-1.5 rounded-xl text-xs font-retro-kr font-bold" title="레시피 수정">
+            ✏️ 수정
+          </button>
+          <!-- 사용자 작성 레시피일 경우 삭제 버튼 표시 -->
+          <button id="delete-recipe-btn" class="hidden retro-btn-sm bg-[var(--cherry-red)] text-white px-2.5 py-1.5 rounded-xl text-xs font-retro-kr" title="내 레시피 삭제">
+            🗑️ 삭제
+          </button>
+          <button id="favorite-btn" class="retro-btn-sm bg-[var(--paper-cream)] p-1.5 rounded-xl text-[var(--cherry-red)]" title="즐겨찾기">
+            <svg id="fav-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 빈티지 줄노트 인덱스 카드 본문 스크롤 영역 -->
+      <div class="flex-1 overflow-y-auto custom-scroll p-3">
+        <article class="vintage-index-card retro-box rounded-2xl overflow-hidden pb-6">
+          
+          <!-- 인덱스 카드 상단 펀치 홀 장식 -->
+          <div class="flex justify-center items-center gap-8 pt-2.5 pb-1 bg-[var(--paper-cream)]">
+            <div class="w-3 h-3 rounded-full bg-[var(--cream-bg)] border-2 border-[var(--dark-brown)]"></div>
+            <span class="text-[10px] font-retro-serif tracking-widest text-[#8C7362] uppercase">Belian's Kitchen Index File</span>
+            <div class="w-3 h-3 rounded-full bg-[var(--cream-bg)] border-2 border-[var(--dark-brown)]"></div>
+          </div>
+
+          <!-- 타이틀 & 대표 일러스트 영역 (빨간 이중선 위) -->
+          <div class="px-4 pt-2 pb-3.5 bg-[#FFFDF7] index-card-top-rule">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span id="detail-category-badge" class="text-[11px] font-retro-kr px-2.5 py-0.5 rounded-full border border-[#3D2B1F] bg-[#A8D8B9]">
+                    베이킹
+                  </span>
+                  <span id="detail-time-badge" class="text-[11px] font-retro-kr px-2 py-0.5 rounded-full border border-[#3D2B1F] bg-[#F9E076]">
+                    ⏱ 45분
+                  </span>
+                  <span id="detail-custom-badge" class="hidden text-[10px] font-retro-kr px-2 py-0.5 rounded-full border border-[#3D2B1F] bg-[#3D2B1F] text-[#F9E076]">
+                    ✍️ 내 레시피
+                  </span>
+                </div>
+                <h2 id="detail-title" class="font-retro-kr text-xl text-[#3D2B1F] leading-snug">
+                  클래식 버터 팬케이크
+                </h2>
+                <p id="detail-eng-title" class="font-retro-serif italic text-xs text-[#D9383A] mt-0.5 truncate">
+                  Classic Diner Buttermilk Pancakes
+                </p>
+              </div>
+              
+              <!-- 스티커 스타일 대표 음식 일러스트 -->
+              <div id="detail-illustration" class="w-16 h-16 rounded-2xl bg-[#FAF5E8] retro-box-sm flex items-center justify-center shrink-0 p-1.5 transform rotate-2">
+                <!-- SVG 일러스트 삽입 -->
+              </div>
+            </div>
+
+            <p id="detail-desc" class="text-xs leading-relaxed text-[#523B2C] mt-2.5 bg-[#FAF5E8] p-2.5 rounded-xl border border-dashed border-[#3D2B1F]">
+              설명 텍스트
+            </p>
+          </div>
+
+          <!-- ==================== 핵심 기능 A: 재료 즉석 비율 전환기 (Baker's Instant Scaler) ==================== -->
+          <section class="px-4 pt-4">
+            <div class="bg-[#A8D8B9]/40 retro-box rounded-2xl p-3.5 relative">
+              <!-- 위젯 헤더 & 초기화 버튼 -->
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-6 h-6 rounded-lg bg-[#D9383A] text-white border-2 border-[#3D2B1F] inline-flex items-center justify-center text-xs shadow-[1px_1px_0px_#3D2B1F]">⚖️</span>
+                  <div>
+                    <h3 class="font-retro-kr text-sm text-[#3D2B1F] leading-none">재료 즉석 비율 계산기</h3>
+                    <span class="text-[10px] font-retro-serif text-[#523B2C]">Baker's Instant Scaler</span>
+                  </div>
+                </div>
+                <button id="reset-scale-btn" type="button" class="retro-btn-sm bg-[#FFFDF7] hover:bg-[#F9E076] px-2.5 py-1 rounded-lg text-[11px] font-retro-kr text-[#3D2B1F] flex items-center gap-1">
+                  <span>↺ 100% 초기화</span>
+                </button>
+              </div>
+
+              <!-- 1단계: 기준 재료 드롭다운 선택 -->
+              <div class="mb-2.5">
+                <label for="scaler-ingredient-select" class="block text-[11px] font-retro-kr text-[#3D2B1F] mb-1">
+                  1. 기준이 될 재료를 선택하세요 (또는 아래 ⚖️ 버튼 탭)
+                </label>
+                <div class="relative">
+                  <select id="scaler-ingredient-select" class="w-full retro-input rounded-xl py-2 pl-3 pr-8 text-xs font-bold text-[#3D2B1F] appearance-none cursor-pointer">
+                    <!-- JS로 옵션 생성 -->
+                  </select>
+                  <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#3D2B1F]">▼</span>
+                </div>
+              </div>
+
+              <!-- 2단계: 실제 보유량 입력 + 레트로 다이얼 배수 계기판 -->
+              <div class="grid grid-cols-12 gap-2 items-stretch">
+                <!-- 보유량 숫자 입력 박스 -->
+                <div class="col-span-7 bg-[#FFFDF7] retro-box-sm rounded-xl p-2.5 flex flex-col justify-between">
+                  <div class="flex items-center justify-between text-[10px] text-[#6B5344] font-bold mb-1">
+                    <span>내가 가진 보유량 입력</span>
+                    <span id="scaler-original-ref" class="text-[#D9383A]">기준: 200g</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input 
+                      type="number" 
+                      id="scaler-have-input" 
+                      step="any" 
+                      min="0"
+                      placeholder="예: 95"
+                      class="w-full bg-[#FAF5E8] border-2 border-[#3D2B1F] rounded-lg px-2.5 py-1.5 font-retro-serif text-base font-black text-[#3D2B1F] focus:outline-none focus:bg-[#F9E076]/40"
+                    />
+                    <span id="scaler-unit-label" class="font-retro-kr text-sm text-[#3D2B1F] shrink-0 bg-[#F9E076] border border-[#3D2B1F] px-2 py-1.5 rounded-lg">
+                      g
+                    </span>
+                  </div>
+                </div>
+
+                <!-- 레트로 계기판 배수 배지 -->
+                <div id="scaler-gauge-card" class="col-span-5 bg-[#3D2B1F] text-[#FFFDF7] retro-box-sm rounded-xl p-2.5 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                  <span class="text-[9px] font-retro-serif uppercase tracking-widest text-[#A8D8B9]">RATIO DIAL</span>
+                  <div id="scaler-multiplier-text" class="font-retro-serif text-xl font-black text-[#F9E076] leading-tight my-0.5">
+                    × 1.00배
+                  </div>
+                  <div id="scaler-percent-badge" class="text-[10px] font-retro-kr px-2 py-0.5 rounded-full bg-[#D9383A] text-white border border-[#FFFDF7]/40">
+                    100% 정량
+                  </div>
+                </div>
+              </div>
+
+              <!-- 안내 문구 -->
+              <p id="scaler-hint-msg" class="text-[11px] text-[#3D2B1F] mt-2 bg-[#FFFDF7]/80 px-2.5 py-1.5 rounded-lg border border-dashed border-[#3D2B1F]/60">
+                💡 예: 밀가루 200g 중 <b>95g</b>만 있다면 <b>95</b>를 입력해 보세요. 나머지 재료가 즉시 자동 환산됩니다!
+              </p>
+            </div>
+          </section>
+
+          <!-- ==================== 섹션 2: 실시간 환산 재료 체크리스트 (파트별 섹션 지원) ==================== -->
+          <section class="px-4 pt-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-retro-kr text-base flex items-center gap-1.5 text-[#3D2B1F]">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#F9E076] border-2 border-[#3D2B1F] text-xs">🥄</span>
+                재료 목록 (파트별 · 자동 환산)
+              </h3>
+              <button id="reset-ingredients-btn" class="text-[11px] font-retro-kr text-[#D9383A] underline cursor-pointer">
+                체크 초기화
+              </button>
+            </div>
+            <p class="text-[11px] text-[#7A6252] mb-2.5">
+              재료명을 누르면 형광펜 체크! 우측 <b>⚖️ 버튼</b>을 누르면 해당 파트 재료를 기준으로 전 파트가 함께 환산됩니다.
+            </p>
+
+            <div id="detail-ingredients" class="space-y-3.5">
+              <!-- JS로 파트별 재료 카드 섹션 동적 렌더링 -->
+            </div>
+          </section>
+
+          <!-- ==================== 섹션 3: 조리 순서 (Steps) ==================== -->
+          <section class="px-4 pt-6">
+            <h3 class="font-retro-kr text-base flex items-center gap-1.5 text-[#3D2B1F] mb-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#A8D8B9] border-2 border-[#3D2B1F] text-xs">👩‍🍳</span>
+              조리 순서 (Directions)
+            </h3>
+
+            <ol id="detail-steps" class="space-y-2.5">
+              <!-- JS로 조리 스텝 동적 렌더링 -->
+            </ol>
+          </section>
+
+          <!-- 하단 벨리안의 키친 팁 메모 -->
+          <div class="mx-4 mt-5 p-3 bg-[var(--butter-yellow)]/60 border-2 border-[var(--dark-brown)] rounded-xl transform -rotate-0.5">
+            <p class="font-retro-kr text-xs text-[var(--cherry-red)] mb-0.5">★ Belian's Kitchen Tip</p>
+            <p id="detail-tip" class="text-xs text-[var(--dark-brown)] leading-relaxed">
+              팁 내용
+            </p>
+          </div>
+
+        </article>
+      </div>
+    </div>
+
+
+    <!-- ==================== 3. 새 레시피 카드 직접 작성 모달/화면 ==================== -->
+    <div id="create-view" class="hidden flex-col h-full kitchen-tile-bg view-transition">
+      
+      <!-- 상단 바 (테마 포인트 컬러 연동 + 크게보기 토글 포함) -->
+      <div class="px-3.5 py-2.5 bg-[var(--cherry-red)] text-white border-b-2 border-[var(--dark-brown)] flex items-center justify-between gap-2 shrink-0">
+        <button id="cancel-create-btn" type="button" class="retro-btn bg-[var(--paper-cream)] text-[var(--dark-brown)] px-3 py-1.5 rounded-xl flex items-center gap-1 text-xs font-retro-kr shrink-0">
+          <span>✕ 취소</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="create-view-title" class="font-retro-kr text-sm tracking-wide truncate">✍️ 새 인덱스 카드 작성</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- 크게보기 / 전체화면 작업대 토글 버튼 -->
+          <button id="toggle-expand-editor-btn" type="button" class="retro-btn bg-[var(--pastel-mint)] hover:brightness-105 text-[var(--dark-brown)] px-2.5 py-1.5 rounded-xl text-xs font-retro-kr font-bold flex items-center gap-1" title="넓은 화면으로 크게 작성하기">
+            <span id="expand-btn-icon">⤢</span>
+            <span id="expand-btn-label">크게보기</span>
+          </button>
+
+          <button id="save-recipe-btn" type="button" class="retro-btn bg-[var(--butter-yellow)] hover:brightness-105 text-[var(--dark-brown)] px-3 py-1.5 rounded-xl text-xs font-retro-kr font-bold">
+            💾 저장
+          </button>
+        </div>
+      </div>
+
+      <!-- 작성 폼 본문 (테마 색상 반영 & 크게보기 모드 시 2단 레이아웃 지원) -->
+      <form id="create-recipe-form" class="flex-1 overflow-y-auto custom-scroll p-3 sm:p-4">
+        <div class="vintage-index-card retro-box rounded-2xl p-4 sm:p-5 space-y-4">
+          
+          <!-- 상단 카드 장식 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--cherry-red)] pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-retro-serif text-xs font-bold text-[var(--cherry-red)]">BELIAN'S RECIPE WORKBENCH</span>
+              <span id="editor-mode-badge" class="hidden sm:inline-block text-[10px] font-retro-kr bg-[var(--butter-yellow)] border border-[var(--dark-brown)] px-2 py-0.5 rounded-full text-[var(--dark-brown)]">
+                표준 카드 뷰
+              </span>
+            </div>
+            <span class="text-[11px] font-retro-kr bg-[var(--pastel-mint)] border border-[var(--dark-brown)] px-2.5 py-0.5 rounded-full text-[var(--dark-brown)]">
+              파트별 분리 & 자동 계량 연동
+            </span>
+          </div>
+
+          <!-- 유효성 알림 배너 (alert 대신 사용) -->
+          <div id="create-error-banner" class="hidden bg-[var(--cherry-red)] text-white border-2 border-[var(--dark-brown)] rounded-xl px-3 py-2 text-xs font-retro-kr">
+            ⚠️ 레시피 제목과 최소 1개 이상의 재료(이름 및 숫자 수량)를 입력해 주세요!
+          </div>
+
+          <!-- 크게보기 모드일 때 좌우 2단 그리드로 자동 배치되는 메인 작업 영역 -->
+          <div id="create-workbench-grid" class="grid grid-cols-1 gap-4">
+            
+            <!-- [좌측 컬럼] 기본 정보 + 파트별 재료 섹션 -->
+            <div class="space-y-4">
+              <!-- 1. 레시피 제목 -->
+              <div>
+                <label class="block font-retro-kr text-xs text-[var(--dark-brown)] mb-1">레시피 제목 *</label>
+                <input 
+                  type="text" 
+                  id="new-title" 
+                  placeholder="예: 꾸덕한 브라우니 바스크 치즈케이크" 
+                  class="w-full retro-input rounded-xl px-3 py-2 text-xs font-bold"
+                  required
+                />
+              </div>
+
+              <!-- 2. 카테고리 & 소요 시간 -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-retro-kr text-xs text-[var(--dark-brown)] mb-1">카테고리</label>
+                  <select id="new-category" class="w-full retro-input rounded-xl px-2.5 py-2 text-xs font-bold cursor-pointer">
+                    <option value="베이킹">🥐 베이킹</option>
+                    <option value="브런치">🥞 브런치</option>
+                    <option value="식사류">🍚 식사류</option>
+                    <option value="디저트">🍒 디저트</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-retro-kr text-xs text-[var(--dark-brown)] mb-1">예상 조리 시간</label>
+                  <input 
+                    type="text" 
+                    id="new-time" 
+                    value="55분" 
+                    placeholder="예: 55분"
+                    class="w-full retro-input rounded-xl px-2.5 py-2 text-xs font-bold"
+                  />
+                </div>
+              </div>
+
+              <!-- 3. 스티커 아이콘 선택 -->
+              <div>
+                <label class="block font-retro-kr text-xs text-[var(--dark-brown)] mb-1.5">스티커 아이콘 선택</label>
+                <div class="grid grid-cols-5 gap-2" id="icon-picker-grid">
+                  <!-- JS로 5가지 레트로 SVG 아이콘 버튼 생성 -->
+                </div>
+              </div>
+
+              <!-- 4. 한 줄 소개 -->
+              <div>
+                <label class="block font-retro-kr text-xs text-[var(--dark-brown)] mb-1">레시피 한 줄 소개</label>
+                <input 
+                  type="text" 
+                  id="new-desc" 
+                  placeholder="예: 진한 다크 브라우니 시트 위에 스모키한 바스크 치즈케이크를 올린 투레이어 디저트!" 
+                  class="w-full retro-input rounded-xl px-3 py-2 text-xs"
+                />
+              </div>
+
+              <!-- 5. 파트(섹션)별 재료 동적 추가/삭제 영역 -->
+              <div class="bg-[var(--paper-cream)] border-2 border-[var(--dark-brown)] rounded-2xl p-3 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label class="font-retro-kr text-xs text-[var(--dark-brown)] flex items-center gap-1">
+                      <span>⚖️ 파트(섹션)별 재료 입력 *</span>
+                    </label>
+                    <p class="text-[10px] text-[var(--dark-brown)]/80 font-medium mt-0.5">
+                      예: <b>[브라우니용]</b>과 <b>[바치케용]</b>으로 파트를 나누면 계량 시 헷갈리지 않아요!
+                    </p>
+                  </div>
+                  <button type="button" id="add-part-section-btn" class="retro-btn-sm bg-[var(--butter-yellow)] hover:brightness-105 text-[var(--dark-brown)] px-2.5 py-1.5 rounded-xl text-[11px] font-retro-kr font-bold flex items-center gap-1">
+                    <span>📁 + 새 파트 추가</span>
+                  </button>
+                </div>
+
+                <!-- 파트 카드 컨테이너 -->
+                <div id="new-parts-container" class="space-y-3">
+                  <!-- JS로 파트 섹션 카드 동적 생성 -->
+                </div>
+              </div>
+            </div>
+
+            <!-- [우측 컬럼] 조리 순서 크게 쓰기 에디터 + 키친 팁 -->
+            <div class="space-y-4 flex flex-col">
+              <!-- 6. 조리 순서 작성 영역 (단계별 카드 모드 <-> 줄노트 일괄 작성 모드 전환 지원) -->
+              <div class="bg-[var(--paper-cream)] border-2 border-[var(--dark-brown)] rounded-2xl p-3 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <label class="font-retro-kr text-xs text-[var(--dark-brown)] flex items-center gap-1">
+                    <span>👩‍🍳 조리 순서 작성 (Directions)</span>
+                  </label>
+                  <div class="flex items-center gap-1">
+                    <button type="button" id="step-mode-cards-btn" class="retro-btn-sm bg-[var(--pastel-mint)] text-[var(--dark-brown)] px-2 py-1 rounded-lg text-[10px] font-retro-kr font-bold">
+                      단계별 카드
+                    </button>
+                    <button type="button" id="step-mode-notepad-btn" class="retro-btn-sm bg-[var(--paper-cream)] text-[var(--dark-brown)] px-2 py-1 rounded-lg text-[10px] font-retro-kr">
+                      줄노트 일괄쓰기
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 모드 A: 단계별 카드 입력 (추가/삭제/파트 태그 편리) -->
+                <div id="steps-cards-editor" class="space-y-2 flex-1">
+                  <div id="new-steps-cards-container" class="space-y-2">
+                    <!-- JS로 단계별 카드 입력창 생성 -->
+                  </div>
+                  <button type="button" id="add-step-card-btn" class="w-full retro-btn-sm bg-[var(--paper-cream)] hover:bg-[var(--butter-yellow)]/50 text-[var(--dark-brown)] py-2 rounded-xl text-xs font-retro-kr font-bold mt-2">
+                    + 다음 조리 단계 추가
+                  </button>
+                </div>
+
+                <!-- 모드 B: 넓은 줄노트 일괄 텍스트 에디터 -->
+                <div id="steps-notepad-editor" class="hidden flex-1 flex flex-col">
+                  <p class="text-[10px] text-[var(--dark-brown)]/80 font-medium mb-1.5">
+                    엔터(줄바꿈)로 각 조리 단계를 구분해 자유롭게 길게 작성하거나 복사·붙여넣기 하세요.
+                  </p>
+                  <textarea 
+                    id="new-steps-textarea" 
+                    rows="10" 
+                    placeholder="[브라우니 베이스] 다크초콜릿과 버터를 중탕으로 녹인 뒤 설탕, 달걀 1개를 섞습니다.&#10;[브라우니 베이스] 박력분과 코코아파우더를 체 쳐 넣고 팬에 부어 170°C에서 15분 초벌구이합니다.&#10;[바스크 치즈케이크] 실온 크림치즈를 부드럽게 풀고 설탕, 달걀 2개, 생크림, 옥수수전분을 순서대로 섞습니다.&#10;[합체 및 굽기] 초벌구이한 브라우니 위에 치즈 반죽을 붓고 220°C 오븐에서 25분간 윗면이 진한 갈색이 나도록 굽습니다."
+                    class="w-full flex-1 min-h-[240px] lined-textarea retro-input rounded-xl px-3 text-xs text-[var(--dark-brown)]"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- 7. 키친 팁 -->
+              <div>
+                <label class="block font-retro-kr text-xs text-[var(--dark-brown)] mb-1">나만의 키친 팁 (선택)</label>
+                <input 
+                  type="text" 
+                  id="new-tip" 
+                  placeholder="예: [바치케용] 크림치즈가 180g만 남았을 때 계산기에서 선택하면 브라우니 재료까지 비율이 딱 맞게 줄어듭니다!" 
+                  class="w-full retro-input rounded-xl px-3 py-2 text-xs"
+                />
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 하단 저장 버튼 -->
+          <button id="submit-recipe-btn" type="submit" class="w-full retro-btn bg-[var(--butter-yellow)] hover:brightness-105 text-[var(--dark-brown)] py-3 rounded-2xl font-retro-kr text-sm font-bold flex items-center justify-center gap-1.5">
+            <span>🗂️ 레시피 카드 상자에 저장하기</span>
+          </button>
+
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== 레트로 주방 스티커 SVG 일러스트 모음 ====================
+    const illustrations = {
+      pancake: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <ellipse cx="32" cy="52" rx="26" ry="6" fill="#FFFDF7" stroke="#3D2B1F" stroke-width="2.5"/>
+          <rect x="12" y="42" width="40" height="8" rx="4" fill="#E59A54" stroke="#3D2B1F" stroke-width="2.5"/>
+          <rect x="14" y="34" width="36" height="8" rx="4" fill="#F0AD67" stroke="#3D2B1F" stroke-width="2.5"/>
+          <rect x="16" y="26" width="32" height="8" rx="4" fill="#E59A54" stroke="#3D2B1F" stroke-width="2.5"/>
+          <path d="M20 27 C24 33, 27 39, 29 36 C31 33, 34 42, 37 37 C39 33, 42 32, 44 27 Z" fill="#8D4925" stroke="#3D2B1F" stroke-width="1.8"/>
+          <rect x="26" y="20" width="12" height="6" rx="2" fill="#F9E076" stroke="#3D2B1F" stroke-width="2"/>
+        </svg>`,
+      cherryPie: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M10 38 L54 38 L48 52 L16 52 Z" fill="#D98A4E" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M8 38 C12 33, 18 33, 22 38 C26 33, 32 33, 36 38 C40 33, 46 33, 50 38 C53 34, 56 35, 56 38 Z" fill="#F9E076" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M12 34 C16 20, 48 20, 52 34 Z" fill="#E8A968" stroke="#3D2B1F" stroke-width="2.5"/>
+          <path d="M22 25 L26 31 M32 23 L32 31 M42 25 L38 31" stroke="#D9383A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="18" r="5" fill="#D9383A" stroke="#3D2B1F" stroke-width="2"/>
+          <path d="M32 13 C34 9, 38 8, 40 10" stroke="#2E7D32" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+      cookie: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <circle cx="32" cy="32" r="22" fill="#E8A968" stroke="#3D2B1F" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="3" fill="#3D2B1F"/>
+          <circle cx="39" cy="22" r="2.8" fill="#3D2B1F"/>
+          <circle cx="31" cy="34" r="3.4" fill="#3D2B1F"/>
+          <circle cx="21" cy="39" r="2.6" fill="#3D2B1F"/>
+          <circle cx="41" cy="38" r="3" fill="#3D2B1F"/>
+          <circle cx="33" cy="45" r="2.2" fill="#3D2B1F"/>
+        </svg>`,
+      milkshake: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M38 22 L46 8" stroke="#D9383A" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M20 26 L44 26 L40 50 L24 50 Z" fill="#FFB7C5" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="28" y="50" width="8" height="6" fill="#A8D8B9" stroke="#3D2B1F" stroke-width="2"/>
+          <ellipse cx="32" cy="56" rx="12" ry="3" fill="#FFFDF7" stroke="#3D2B1F" stroke-width="2"/>
+          <path d="M18 26 C18 17, 46 17, 46 26 Z" fill="#FFFDF7" stroke="#3D2B1F" stroke-width="2.5"/>
+          <circle cx="32" cy="15" r="4.5" fill="#D9383A" stroke="#3D2B1F" stroke-width="2"/>
+        </svg>`,
+      croissant: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <path d="M12 42 C10 26, 22 18, 32 18 C42 18, 54 26, 52 42 C48 45, 43 43, 41 38 C38 42, 26 42, 23 38 C21 43, 16 45, 12 42 Z" fill="#F0AD67" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M24 20 L22 38 M40 20 L42 38 M32 18 L32 40" stroke="#3D2B1F" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+      cheesecake: `
+        <svg viewBox="0 0 64 64" class="w-full h-full">
+          <!-- 하단 브라우니 레이어 -->
+          <path d="M12 38 L52 36 L52 48 L12 50 Z" fill="#4E2A1E" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- 상단 바스크 치즈케이크 레이어 -->
+          <path d="M12 24 L52 20 L52 36 L12 38 Z" fill="#FFF3C4" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- 윗면 스모키 크러스트 -->
+          <path d="M12 24 L36 14 L52 20 L12 24 Z" fill="#B85D19" stroke="#3D2B1F" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="34" cy="18" r="3" fill="#D9383A" stroke="#3D2B1F" stroke-width="1.5"/>
+        </svg>`
+    };
+
+    // ==================== 기본 샘플 레시피 (파트별 재료 구조 지원!) ====================
+    const defaultRecipes = [
+      {
+        id: 'brownie-basque-cheesecake',
+        number: '01',
+        category: '베이킹',
+        title: '브라우니 바스크 치즈케이크',
+        engTitle: 'Two-Layer Brownie Basque Cheesecake',
+        time: '55분',
+        stampColor: '#A8D8B9',
+        iconKey: 'cheesecake',
+        isCustom: false,
+        description: '진하고 꾸덕한 다크 브라우니 베이스 위에 스모키하고 크리미한 바스크 치즈케이크를 얹은 투레이어 시그니처 케이크! 파트별로 계란과 재료가 깔끔하게 나뉘어 있어요.',
+        parts: [
+          {
+            partName: '브라우니 베이스용',
+            ingredients: [
+              { name: '다크 커버춰 초콜릿', amount: 100, unit: 'g' },
+              { name: '무염 버터', amount: 60, unit: 'g' },
+              { name: '달걀 (브라우니용)', amount: 1, unit: '개' },
+              { name: '황설탕', amount: 50, unit: 'g' },
+              { name: '박력분 밀가루', amount: 40, unit: 'g' },
+              { name: '무가당 코코아파우더', amount: 15, unit: 'g' }
+            ]
+          },
+          {
+            partName: '바스크 치즈케이크용',
+            ingredients: [
+              { name: '크림치즈 (실온)', amount: 250, unit: 'g' },
+              { name: '달걀 (바치케용)', amount: 2, unit: '개' },
+              { name: '백설탕', amount: 75, unit: 'g' },
+              { name: '동물성 생크림', amount: 130, unit: 'ml' },
+              { name: '옥수수 전분', amount: 10, unit: 'g' }
+            ]
+          }
+        ],
+        steps: [
+          '[브라우니 베이스] 다크 초콜릿과 무염 버터를 볼에 담아 50°C 내외로 중탕해 부드럽게 녹입니다.',
+          '[브라우니 베이스] 녹인 초콜릿에 황설탕과 브라우니용 달걀 1개를 넣고 잘 섞은 뒤, 체 친 박력분과 코코아파우더를 넣고 주걱으로 가볍게 섞습니다.',
+          '[브라우니 초벌] 유산지를 깐 15cm 원형 틀에 브라우니 반죽을 평평하게 붓고 170°C로 예열한 오븐에서 15분간 초벌구이 후 한 김 식힙니다.',
+          '[바스크 치즈케이크] 실온의 부드러운 크림치즈를 주걱으로 푼 뒤 설탕을 넣고, 바치케용 달걀 2개를 1개씩 나누어 넣으며 매끈하게 섞습니다.',
+          '[바치케 반죽 완성] 생크림과 옥수수 전분을 넣고 덩어리 없이 섞은 뒤 체에 한 번 걸러줍니다.',
+          '[합체 및 최종 굽기] 식혀둔 브라우니 위에 치즈케이크 반죽을 붓고 220°C 오븐에서 24~26분간 윗면이 진한 캐러멜 색이 나도록 구운 뒤 냉장고에서 하룻밤 숙성합니다.'
+        ],
+        tip: '크림치즈가 250g 대신 180g만 남았다면 위 계산기에서 [바스크 치즈케이크용] 크림치즈를 선택하고 180을 입력해 보세요. 브라우니용 재료와 바치케용 재료가 모두 0.72배로 완벽히 맞춰집니다!'
+      },
+      {
+        id: 'buttermilk-pancake',
+        number: '02',
+        category: '브런치',
+        title: '클래식 버터밀크 팬케이크',
+        engTitle: 'Classic Diner Buttermilk Pancakes',
+        time: '20분',
+        stampColor: '#F9E076',
+        iconKey: 'pancake',
+        isCustom: false,
+        description: '주말 아침 다이너 철판 위에서 갓 구워낸 듯 도톰하고 폭신한 팬케이크! 남은 밀가루 양에 맞춰 즉석으로 비율을 조절해 보세요.',
+        parts: [
+          {
+            partName: '팬케이크 반죽용',
+            ingredients: [
+              { name: '박력분/중력분 밀가루', amount: 200, unit: 'g' },
+              { name: '우유 (또는 버터밀크)', amount: 150, unit: 'ml' },
+              { name: '신선한 달걀', amount: 2, unit: '개' },
+              { name: '설탕', amount: 40, unit: 'g' },
+              { name: '녹인 무염 버터', amount: 30, unit: 'g' },
+              { name: '베이킹파우더', amount: 2, unit: '작은술' }
+            ]
+          }
+        ],
+        steps: [
+          '큰 볼에 밀가루, 베이킹파우더, 설탕, 소금 한 꼬집을 넣고 거품기로 가볍게 섞어줍니다.',
+          '달걀과 우유, 녹인 버터를 섞은 뒤 가루류 볼에 붓고 날가루가 살짝 보일 정도로만 가볍게 섞습니다.',
+          '중약불로 달군 팬에 반죽을 한 국자씩 올리고 표면에 기포가 올라오면 뒤집어 1~2분간 노릇하게 구워 완성합니다.'
+        ],
+        tip: '밀가루가 95g처럼 애매하게 남았을 때 위 계산기에서 밀가루를 선택하고 95를 입력하면 달걀과 우유 양이 즉시 계산됩니다!'
+      },
+      {
+        id: 'chocochip-cookie',
+        number: '03',
+        category: '베이킹',
+        title: '르뱅 스타일 초코칩 쿠키',
+        engTitle: '1950s Diner Chewy Chocochip Cookies',
+        time: '35분',
+        stampColor: '#A8D8B9',
+        iconKey: 'cookie',
+        isCustom: false,
+        description: '겉은 바삭하고 속은 꾸덕하게 씹히는 아메리칸 홈메이드 초코칩 쿠키. 버터나 밀가루 보유량에 맞춰 소량 베이킹하기 딱 좋아요.',
+        parts: [
+          {
+            partName: '쿠키 도우용',
+            ingredients: [
+              { name: '박력분 밀가루', amount: 240, unit: 'g' },
+              { name: '실온 무염 버터', amount: 120, unit: 'g' },
+              { name: '황설탕', amount: 100, unit: 'g' },
+              { name: '달걀', amount: 1, unit: '개' },
+              { name: '다크 초코칩', amount: 150, unit: 'g' },
+              { name: '베이킹소다', amount: 3, unit: 'g' }
+            ]
+          }
+        ],
+        steps: [
+          '실온에 둔 부드러운 버터를 마요네즈 상태로 푼 뒤 황설탕을 넣고 크림화합니다.',
+          '달걀을 넣고 분리되지 않게 빠르게 섞어준 후 체 친 밀가루와 베이킹소다를 넣습니다.',
+          '초코칩을 넣고 주걱으로 자르듯이 섞어 반죽을 한 덩어리로 뭉칩니다.',
+          '180°C로 예열한 오븐에서 11~13분간 구운 뒤 식힘망에서 충분히 식혀 바삭하게 완성합니다.'
+        ],
+        tip: '버터가 75g만 남았다면 버터 기준으로 75를 입력해 보세요. 실패 없는 황금 비율 반죽이 완성됩니다.'
+      },
+      {
+        id: 'cherry-pie',
+        number: '04',
+        category: '디저트',
+        title: '클래식 아메리칸 체리 파이',
+        engTitle: 'Classic American Cherry Pie',
+        time: '50분',
+        stampColor: '#D9383A',
+        iconKey: 'cherryPie',
+        isCustom: false,
+        description: '바삭한 버터 파이 크러스트 속에 새콤달콤한 체리 필링이 가득 담긴 1950년대 로드사이드 다이너의 시그니처 디저트입니다.',
+        parts: [
+          {
+            partName: '파이 크러스트용',
+            ingredients: [
+              { name: '박력분 밀가루', amount: 250, unit: 'g' },
+              { name: '차가운 무염 버터', amount: 160, unit: 'g' },
+              { name: '찬물', amount: 60, unit: 'ml' }
+            ]
+          },
+          {
+            partName: '체리 필링용',
+            ingredients: [
+              { name: '타트 체리 (씨 제거)', amount: 450, unit: 'g' },
+              { name: '설탕', amount: 120, unit: 'g' },
+              { name: '옥수수 전분', amount: 20, unit: 'g' },
+              { name: '레몬즙', amount: 15, unit: 'ml' }
+            ]
+          }
+        ],
+        steps: [
+          '[파이 크러스트] 차가운 버터를 깍둑썰기해 박력분과 섞어 소보로 상태로 만든 뒤 찬물을 넣어 반죽을 뭉칩니다.',
+          '[체리 필링] 볼에 체리, 설탕, 옥수수 전분, 레몬즙을 넣고 고루 버무려 필링을 준비합니다.',
+          '[성형 및 굽기] 파이 틀에 반죽을 깔고 체리 필링을 채운 뒤 격자 무늬로 윗면을 덮어 190°C 오븐에서 28분간 굽습니다.'
+        ],
+        tip: '체리 통조림 용량에 맞춰 [체리 필링용] 체리 무게를 입력하면 [파이 크러스트용] 반죽 비율도 동시에 줄어듭니다!'
+      },
+      {
+        id: 'strawberry-milkshake',
+        number: '05',
+        category: '디저트',
+        title: '1950s 스트로베리 밀크셰이크',
+        engTitle: 'Retro Strawberry Diner Shake',
+        time: '10분',
+        stampColor: '#D9383A',
+        iconKey: 'milkshake',
+        isCustom: false,
+        description: '주크박스 음악이 흐르는 50년대 밀크바의 정석! 꾸덕한 바닐라 아이스크림과 생딸기의 진한 조화.',
+        parts: [
+          {
+            partName: '밀크셰이크 베이스',
+            ingredients: [
+              { name: '바닐라 아이스크림', amount: 250, unit: 'g' },
+              { name: '생딸기', amount: 120, unit: 'g' },
+              { name: '차가운 우유', amount: 120, unit: 'ml' },
+              { name: '연유 (또는 시럽)', amount: 15, unit: 'ml' }
+            ]
+          }
+        ],
+        steps: [
+          '블렌더에 바닐라 아이스크림, 꼭지를 뗀 딸기, 우유, 연유를 모두 넣습니다.',
+          '딸기 과육이 살짝 씹힐 정도로 25초간 블렌딩한 뒤 차가운 파르페 잔에 담아 완성합니다.'
+        ],
+        tip: '남은 딸기 무게에 맞춰 아이스크림과 우유 비율을 조절하면 묽어지지 않고 꾸덕한 다이너 셰이크가 됩니다!'
+      }
+    ];
+
+    // ==================== 앱 상태 및 localStorage 관리 ====================
+    const STORAGE_KEY = 'bettys_retro_custom_recipes_v2';
+    const THEME_STORAGE_KEY = 'bettys_retro_theme_v1';
+    const RETRO_THEMES = ['theme-default', 'theme-choco-mint', 'theme-cherry-cream-soda', 'theme-diner-peach'];
+    let recipes = [];
+    let currentCategory = '전체';
+    let searchQuery = '';
+    let selectedRecipe = null;
+    let scalerBaseFlatIndex = 0;
+    let scalerRatio = 1;
+    let selectedNewIcon = 'cheesecake';
+    let stepEditorMode = 'cards';
+    let isEditorExpanded = false;
+    let editingRecipeId = null;
+    let favorites = new Set(['brownie-basque-cheesecake', 'buttermilk-pancake']);
+    let checkedIngredients = {};
+    let checkedSteps = {};
+
+    function applyRetroTheme(themeName) {
+      const targetTheme = RETRO_THEMES.includes(themeName) ? themeName : 'theme-default';
+      document.body.classList.remove(...RETRO_THEMES);
+      document.body.classList.add(targetTheme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, targetTheme);
+      } catch (e) {
+        // 스토리지 제한 환경 무시
+      }
+      document.querySelectorAll('#theme-switcher .theme-chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.theme === targetTheme);
+      });
+    }
+
+    document.getElementById('theme-switcher')?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-theme]');
+      if (!chip) return;
+      applyRetroTheme(chip.dataset.theme);
+    });
+
+    function normalizeRecipeParts(recipe) {
+      const parts = Array.isArray(recipe.parts) && recipe.parts.length > 0
+        ? recipe.parts.map((p, idx) => ({
+            partName: p.partName || `파트 ${idx + 1}`,
+            ingredients: Array.isArray(p.ingredients) ? p.ingredients : []
+          }))
+        : [{
+            partName: '기본 재료',
+            ingredients: Array.isArray(recipe.ingredients) ? recipe.ingredients : []
+          }];
+
+      const ingredients = parts.flatMap((p) => p.ingredients);
+      return {
+        ...recipe,
+        parts,
+        ingredients,
+        steps: Array.isArray(recipe.steps) && recipe.steps.length > 0
+          ? recipe.steps
+          : ['재료를 준비해 맛있게 조리합니다.']
+      };
+    }
+
+    function getFlattenedIngredients(recipe) {
+      const normalized = normalizeRecipeParts(recipe);
+      const flat = [];
+      normalized.parts.forEach((part, partIdx) => {
+        part.ingredients.forEach((ing, ingIdx) => {
+          flat.push({
+            ...ing,
+            partName: part.partName,
+            partIdx,
+            ingIdx
+          });
+        });
+      });
+      return flat;
+    }
+
+    function loadRecipesFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const customList = saved ? JSON.parse(saved).map(normalizeRecipeParts) : [];
+        recipes = [...defaultRecipes.map(normalizeRecipeParts), ...customList];
+      } catch (e) {
+        console.error('레시피 불러오기 오류:', e);
+        recipes = [...defaultRecipes.map(normalizeRecipeParts)];
+      }
+    }
+
+    function saveCustomRecipesToStorage() {
+      try {
+        const customList = recipes.filter(r => r.isCustom);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customList));
+      } catch (e) {
+        console.error('레시피 저장 오류:', e);
+      }
+    }
+
+    // ==================== 숫자 포맷팅 도우미 ====================
+    function formatScaledAmount(val, unit) {
+      if (isNaN(val) || val < 0) return '0';
+      if (val === 0) return '0';
+
+      if (Math.abs(val - Math.round(val)) < 0.02) {
+        return String(Math.round(val));
+      }
+
+      const rounded1 = Math.round(val * 10) / 10;
+
+      if (['개', '알', '장'].includes(unit)) {
+        const rounded2 = Math.round(val * 100) / 100;
+        const approxInt = Math.max(1, Math.round(val));
+        return `${rounded2}${unit} <span class="text-[10px] text-[#D9383A] font-normal">(약 ${approxInt}${unit})</span>`;
+      }
+
+      return `${rounded1}`;
+    }
+
+    // ==================== 1. 카테고리 견출지 탭 렌더링 ====================
+    const categories = [
+      { name: '전체', color: '#FFFDF7', icon: '🗂️' },
+      { name: '베이킹', color: '#A8D8B9', icon: '🥐' },
+      { name: '브런치', color: '#F9E076', icon: '🥞' },
+      { name: '식사류', color: '#FFD1A9', icon: '🍚' },
+      { name: '디저트', color: '#D9383A', textWhite: true, icon: '🍒' },
+      { name: '내 레시피', color: '#3D2B1F', textWhite: true, icon: '✍️' }
+    ];
+
+    function renderCategoryTabs() {
+      const categoryTabsEl = document.getElementById('category-tabs');
+      categoryTabsEl.innerHTML = '';
+
+      categories.forEach(cat => {
+        const isActive = currentCategory === cat.name;
+        const btn = document.createElement('button');
+        btn.className = `index-tab px-3 py-2 font-retro-kr text-xs flex items-center gap-1 shrink-0 cursor-pointer ${
+          isActive ? 'active font-bold' : 'opacity-90 hover:opacity-100 translate-y-1'
+        }`;
+        btn.style.backgroundColor = cat.color;
+        btn.style.color = cat.textWhite ? '#FFFDF7' : '#3D2B1F';
+
+        btn.innerHTML = `
+          <span>${cat.icon}</span>
+          <span>${cat.name}</span>
+        `;
+        btn.onclick = () => {
+          currentCategory = cat.name;
+          renderCategoryTabs();
+          renderRecipeList();
+        };
+        categoryTabsEl.appendChild(btn);
+      });
+    }
+
+    // ==================== 2. 레시피 인덱스 카드 리스트 렌더링 ====================
+    function renderRecipeList() {
+      const recipeListEl = document.getElementById('recipe-list-container');
+      const cardCountLabel = document.getElementById('card-count-label');
+
+      const filtered = recipes.filter(r => {
+        const matchCat =
+          currentCategory === '전체' ||
+          (currentCategory === '내 레시피' ? r.isCustom : r.category === currentCategory);
+
+        const q = searchQuery.trim().toLowerCase();
+        const matchQuery = !q ||
+          r.title.toLowerCase().includes(q) ||
+          (r.engTitle && r.engTitle.toLowerCase().includes(q)) ||
+          r.ingredients.some(ing => ing.name.toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
+
+      cardCountLabel.textContent = `총 ${filtered.length}장의 빈티지 레시피 카드`;
+      recipeListEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        recipeListEl.innerHTML = `
+          <div class="bg-[#FFFDF7] retro-box rounded-2xl p-7 text-center my-4">
+            <div class="text-4xl mb-2">🗂️</div>
+            <p class="font-retro-kr text-base text-[#3D2B1F]">해당하는 레시피 카드가 비어있어요!</p>
+            <p class="text-xs text-[#6B5344] mt-1 mb-3">상단의 <b>'+ 새 레시피 카드 쓰기'</b> 버튼으로 나만의 레시피를 추가해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((recipe, idx) => {
+        const isFav = favorites.has(recipe.id);
+        const card = document.createElement('div');
+        const tiltClass = idx % 2 === 0 ? 'hover:-rotate-0.5' : 'hover:rotate-0.5';
+        const svgMarkup = illustrations[recipe.iconKey] || illustrations.cookie;
+        const flatIngs = getFlattenedIngredients(recipe);
+        const partCount = recipe.parts.length;
+
+        card.className = `bg-[#FFFDF7] retro-box retro-card-hover ${tiltClass} rounded-2xl p-3.5 cursor-pointer relative overflow-hidden`;
+        card.innerHTML = `
+          <!-- 상단 인덱스 홀 & 카드 번호 바 -->
+          <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-dashed border-[#3D2B1F]/40">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FAF5E8] border border-[#3D2B1F]"></span>
+              <span class="font-retro-serif text-[11px] font-bold tracking-wider text-[#6B5344]">CARD #${recipe.number}</span>
+              ${recipe.isCustom ? '<span class="text-[10px] font-retro-kr bg-[#3D2B1F] text-[#F9E076] px-1.5 py-0.2 rounded">MY</span>' : ''}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-retro-kr px-2 py-0.5 rounded-full border border-[#3D2B1F]" style="background-color: ${recipe.stampColor}; color: ${recipe.stampColor === '#D9383A' ? '#FFFDF7' : '#3D2B1F'}">
+                ${recipe.category}
+              </span>
+              ${isFav ? '<span class="text-xs" title="즐겨찾기됨">❤️</span>' : ''}
+            </div>
+          </div>
+
+          <!-- 카드 메인 콘텐츠 -->
+          <div class="flex items-center gap-3.5">
+            <div class="w-[72px] h-[72px] rounded-xl bg-[#FAF5E8] retro-box-sm p-1.5 shrink-0 flex items-center justify-center">
+              ${svgMarkup}
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <p class="font-retro-serif italic text-[11px] text-[#D9383A] truncate">${recipe.engTitle || 'Homemade Vintage Recipe'}</p>
+              <h3 class="font-retro-kr text-lg text-[#3D2B1F] leading-snug truncate">${recipe.title}</h3>
+              <p class="text-xs text-[#6B5344] line-clamp-1 mt-0.5">${recipe.description}</p>
+              
+              <!-- 하단 메타 스티커 -->
+              <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-retro-kr bg-[#FAF5E8] border border-[#3D2B1F] px-2 py-0.5 rounded-md">
+                  ⏱ ${recipe.time}
+                </span>
+                ${partCount > 1 ? `
+                  <span class="inline-flex items-center gap-1 text-[11px] font-retro-kr bg-[#F9E076]/70 border border-[#3D2B1F] px-2 py-0.5 rounded-md">
+                    📁 ${partCount}개 파트
+                  </span>` : ''}
+                <span class="inline-flex items-center gap-1 text-[11px] font-retro-kr bg-[#A8D8B9]/40 border border-[#3D2B1F] px-2 py-0.5 rounded-md">
+                  ⚖️ 재료 ${flatIngs.length}종
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        card.onclick = () => openRecipeDetail(recipe);
+        recipeListEl.appendChild(card);
+      });
+    }
+
+    // ==================== 3. 상세 화면 열기 및 즉석 비율 계산기(Scaler) 제어 ====================
+    function openRecipeDetail(recipe) {
+      selectedRecipe = normalizeRecipeParts(recipe);
+      scalerBaseFlatIndex = 0;
+      scalerRatio = 1;
+
+      // 상단 메타 정보 업데이트
+      document.getElementById('detail-card-no').textContent = `CARD #${selectedRecipe.number}`;
+      const catBadge = document.getElementById('detail-category-badge');
+      catBadge.textContent = selectedRecipe.category;
+      catBadge.style.backgroundColor = selectedRecipe.stampColor;
+      catBadge.style.color = selectedRecipe.stampColor === '#D9383A' ? '#FFFDF7' : '#3D2B1F';
+
+      document.getElementById('detail-time-badge').textContent = `⏱ ${selectedRecipe.time}`;
+      document.getElementById('detail-custom-badge').classList.toggle('hidden', !selectedRecipe.isCustom);
+      document.getElementById('delete-recipe-btn').classList.toggle('hidden', !selectedRecipe.isCustom);
+
+      document.getElementById('detail-title').textContent = selectedRecipe.title;
+      document.getElementById('detail-eng-title').textContent = selectedRecipe.engTitle || 'Custom Kitchen Index Card';
+      document.getElementById('detail-desc').textContent = selectedRecipe.description;
+      document.getElementById('detail-illustration').innerHTML = illustrations[selectedRecipe.iconKey] || illustrations.cookie;
+      document.getElementById('detail-tip').textContent = selectedRecipe.tip || '재료의 보유량을 입력하면 모든 파트의 재료 비율이 자동으로 맞춰집니다!';
+
+      updateFavButtonUI();
+      initScalerWidget();
+      renderIngredientsList();
+      renderStepsList();
+
+      // 화면 전환
+      document.getElementById('main-view').classList.add('hidden');
+      const detailView = document.getElementById('detail-view');
+      detailView.classList.remove('hidden');
+      detailView.classList.add('flex');
+      detailView.querySelector('.custom-scroll').scrollTop = 0;
+    }
+
+    // 즉석 비율 계산기 초기화 & 파트별 <optgroup> 드롭다운 바인딩
+    function initScalerWidget() {
+      const selectEl = document.getElementById('scaler-ingredient-select');
+      selectEl.innerHTML = '';
+
+      let flatCounter = 0;
+      const hasMultipleParts = selectedRecipe.parts.length > 1;
+
+      selectedRecipe.parts.forEach((part) => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = `📁 [${part.partName}]`;
+
+        part.ingredients.forEach((ing) => {
+          const option = document.createElement('option');
+          option.value = flatCounter;
+          const prefix = hasMultipleParts ? `[${part.partName}] ` : '';
+          option.textContent = `${prefix}${ing.name} (${ing.amount}${ing.unit})`;
+          optgroup.appendChild(option);
+          flatCounter++;
+        });
+
+        selectEl.appendChild(optgroup);
+      });
+
+      selectEl.value = scalerBaseFlatIndex;
+      syncScalerInputsFromBase(true);
+    }
+
+    // 기준 재료 선택 시 입력창과 배지 동기화
+    function syncScalerInputsFromBase(resetTo100 = false) {
+      const flatList = getFlattenedIngredients(selectedRecipe);
+      const baseIng = flatList[scalerBaseFlatIndex] || flatList[0];
+      if (!baseIng) return;
+
+      document.getElementById('scaler-ingredient-select').value = scalerBaseFlatIndex;
+      document.getElementById('scaler-original-ref').textContent = `기준: ${baseIng.amount}${baseIng.unit}`;
+      document.getElementById('scaler-unit-label').textContent = baseIng.unit;
+
+      const haveInput = document.getElementById('scaler-have-input');
+      if (resetTo100) {
+        scalerRatio = 1;
+        haveInput.value = baseIng.amount;
+      } else {
+        const scaledVal = Math.round(baseIng.amount * scalerRatio * 100) / 100;
+        haveInput.value = scaledVal;
+      }
+
+      updateScalerGaugeUI();
+    }
+
+    // 배수 계기판 배지 UI 업데이트
+    function updateScalerGaugeUI() {
+      const multText = document.getElementById('scaler-multiplier-text');
+      const pctBadge = document.getElementById('scaler-percent-badge');
+      const gaugeCard = document.getElementById('scaler-gauge-card');
+
+      const displayMult = Math.round(scalerRatio * 100) / 100;
+      const displayPct = Math.round(scalerRatio * 1000) / 10;
+
+      multText.textContent = `× ${displayMult.toFixed(2)}배`;
+
+      if (Math.abs(scalerRatio - 1) < 0.005) {
+        pctBadge.textContent = '100% 정량';
+        pctBadge.style.backgroundColor = '#A8D8B9';
+        pctBadge.style.color = '#3D2B1F';
+      } else {
+        pctBadge.textContent = `${displayPct}% 비율`;
+        pctBadge.style.backgroundColor = '#D9383A';
+        pctBadge.style.color = '#FFFDF7';
+      }
+
+      // 살짝 튀어오르는 계기판 효과
+      gaugeCard.classList.remove('scale-pop');
+      void gaugeCard.offsetWidth;
+      gaugeCard.classList.add('scale-pop');
+    }
+
+    // 기준 재료 드롭다운 변경 이벤트
+    document.getElementById('scaler-ingredient-select').addEventListener('change', (e) => {
+      scalerBaseFlatIndex = parseInt(e.target.value, 10);
+      syncScalerInputsFromBase(false);
+      renderIngredientsList();
+    });
+
+    // 보유량 숫자 입력 이벤트 -> 실시간 전 파트 재료 비율 환산!
+    document.getElementById('scaler-have-input').addEventListener('input', (e) => {
+      const rawVal = parseFloat(e.target.value);
+      const flatList = getFlattenedIngredients(selectedRecipe);
+      const baseIng = flatList[scalerBaseFlatIndex];
+      if (!baseIng || baseIng.amount <= 0) return;
+
+      if (isNaN(rawVal) || rawVal < 0) {
+        scalerRatio = 0;
+      } else {
+        scalerRatio = rawVal / baseIng.amount;
+      }
+
+      updateScalerGaugeUI();
+      renderIngredientsList();
+    });
+
+    // '100% 초기화' 버튼 이벤트
+    document.getElementById('reset-scale-btn').addEventListener('click', () => {
+      scalerRatio = 1;
+      syncScalerInputsFromBase(true);
+      renderIngredientsList();
+    });
+
+    // 재료 목록에서 특정 재료의 '⚖️ 기준 맞추기' 버튼 클릭 시
+    function setScalerBaseIngredient(flatIndex) {
+      scalerBaseFlatIndex = flatIndex;
+      syncScalerInputsFromBase(false);
+      renderIngredientsList();
+
+      const haveInput = document.getElementById('scaler-have-input');
+      haveInput.focus();
+      haveInput.select();
+    }
+
+    // 파트별 재료 체크리스트 + 실시간 환산 수량 렌더링
+    function renderIngredientsList() {
+      const containerEl = document.getElementById('detail-ingredients');
+      containerEl.innerHTML = '';
+
+      if (!checkedIngredients[selectedRecipe.id]) {
+        checkedIngredients[selectedRecipe.id] = new Set();
+      }
+      const checkedSet = checkedIngredients[selectedRecipe.id];
+      const isScaled = Math.abs(scalerRatio - 1) >= 0.005;
+      const partHeaderColors = ['#F9E076', '#A8D8B9', '#FFB7C5', '#E6DEC8'];
+
+      let flatCounter = 0;
+
+      selectedRecipe.parts.forEach((part, partIdx) => {
+        const partCard = document.createElement('div');
+        partCard.className = 'bg-[#FAF5E8]/90 border-2 border-[#3D2B1F] rounded-2xl overflow-hidden shadow-[3px_3px_0px_#3D2B1F]';
+
+        const headerBg = partHeaderColors[partIdx % partHeaderColors.length];
+
+        // 파트 상단 견출지 바
+        const partHeader = document.createElement('div');
+        partHeader.className = 'px-3 py-1.5 border-b-2 border-[#3D2B1F] flex items-center justify-between';
+        partHeader.style.backgroundColor = headerBg;
+        partHeader.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs">📁</span>
+            <span class="font-retro-kr text-xs font-bold text-[#3D2B1F]">${part.partName}</span>
+          </div>
+          <span class="text-[10px] font-retro-serif font-bold text-[#3D2B1F]/80">PART 0${partIdx + 1} · ${part.ingredients.length}종</span>
+        `;
+        partCard.appendChild(partHeader);
+
+        const ul = document.createElement('ul');
+        ul.className = 'p-2 space-y-1.5';
+
+        part.ingredients.forEach((ing, ingIdx) => {
+          const currentFlatIdx = flatCounter++;
+          const checkKey = `${partIdx}-${ingIdx}`;
+          const isChecked = checkedSet.has(checkKey);
+          const isBase = currentFlatIdx === scalerBaseFlatIndex;
+          const highlightColorClass = ingIdx % 2 === 0 ? '' : 'mint';
+
+          const scaledAmount = ing.amount * scalerRatio;
+          const formattedNew = formatScaledAmount(scaledAmount, ing.unit);
+          const needsUnitSuffix = !['개', '알', '장'].includes(ing.unit) || Math.abs(scaledAmount - Math.round(scaledAmount)) < 0.02;
+
+          const li = document.createElement('li');
+          li.className = `flex items-center justify-between gap-2 py-2 px-2.5 rounded-xl border-2 transition-all ${
+            isBase
+              ? 'border-[#3D2B1F] bg-[#F9E076]/45 shadow-[2px_2px_0px_#3D2B1F]'
+              : 'border-[#3D2B1F]/25 bg-[#FFFDF7] hover:bg-[#FAF5E8]'
+          } ${isChecked ? 'ingredient-checked' : ''}`;
+
+          li.innerHTML = `
+            <!-- 좌측: 체크박스 + 재료명 (클릭 시 형광펜 취소선) -->
+            <div class="flex items-center gap-2 flex-1 min-w-0 cursor-pointer select-none" onclick="toggleIngredientCheck('${checkKey}')">
+              <div class="w-5 h-5 rounded-md border-2 border-[#3D2B1F] flex items-center justify-center shrink-0 transition-colors ${isChecked ? 'bg-[#D9383A] text-white' : 'bg-[#FFFDF7]'}">
+                ${isChecked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </div>
+              <div class="min-w-0">
+                <span class="text-xs font-bold text-[#3D2B1F] relative">
+                  <span class="highlighter-strike ${highlightColorClass} relative z-10">${ing.name}</span>
+                </span>
+                ${isBase ? '<span class="ml-1 inline-block text-[9px] font-retro-kr bg-[#3D2B1F] text-[#F9E076] px-1.5 py-0.2 rounded">기준</span>' : ''}
+              </div>
+            </div>
+
+            <!-- 우측: 환산된 수량 표시 + 기준 선택 버튼(⚖️) -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="text-right">
+                ${isScaled ? `<span class="block text-[10px] line-through text-[#8C7362] leading-none mb-0.5">${ing.amount}${ing.unit}</span>` : ''}
+                <span class="inline-block text-xs font-retro-kr px-2 py-0.5 rounded-md border border-[#3D2B1F] ${
+                  isScaled ? 'bg-[#F9E076] text-[#3D2B1F] font-bold' : 'bg-[#FAF5E8] text-[#3D2B1F]'
+                }">
+                  ${formattedNew}${needsUnitSuffix ? ing.unit : ''}
+                </span>
+              </div>
+
+              <button 
+                type="button" 
+                onclick="setScalerBaseIngredient(${currentFlatIdx})"
+                title="이 재료를 기준으로 전 파트 비율 맞추기"
+                class="retro-btn-sm w-7 h-7 rounded-lg flex items-center justify-center text-xs ${
+                  isBase ? 'bg-[#D9383A] text-white' : 'bg-[#FFFDF7] text-[#3D2B1F] hover:bg-[#A8D8B9]'
+                }"
+              >
+                ⚖️
+              </button>
+            </div>
+          `;
+
+          ul.appendChild(li);
+        });
+
+        partCard.appendChild(ul);
+        containerEl.appendChild(partCard);
+      });
+    }
+
+    function toggleIngredientCheck(checkKey) {
+      if (!selectedRecipe) return;
+      const set = checkedIngredients[selectedRecipe.id];
+      if (set.has(checkKey)) {
+        set.delete(checkKey);
+      } else {
+        set.add(checkKey);
+      }
+      renderIngredientsList();
+    }
+
+    // 조리 순서 스텝 렌더링 (파트 태그 하이라이트 지원)
+    function renderStepsList() {
+      const stepsEl = document.getElementById('detail-steps');
+      stepsEl.innerHTML = '';
+
+      if (!checkedSteps[selectedRecipe.id]) {
+        checkedSteps[selectedRecipe.id] = new Set();
+      }
+      const stepSet = checkedSteps[selectedRecipe.id];
+
+      selectedRecipe.steps.forEach((stepText, idx) => {
+        const isDone = stepSet.has(idx);
+        const li = document.createElement('li');
+        li.className = `p-3 rounded-xl border-2 border-[#3D2B1F] cursor-pointer transition-all ${
+          isDone ? 'bg-[#A8D8B9]/35 opacity-80' : 'bg-[#FFFDF7] shadow-[2px_2px_0px_#3D2B1F]'
+        }`;
+
+        // [파트명] 접두어가 있으면 예쁜 레트로 배지로 강조
+        const formattedStepHtml = stepText.replace(
+          /^\[([^\]]+)\]\s*/,
+          '<span class="inline-block font-retro-kr text-[10px] bg-[#F9E076] border border-[#3D2B1F] px-1.5 py-0.2 rounded mr-1 text-[#3D2B1F]">$1</span> '
+        );
+
+        li.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full border-2 border-[#3D2B1F] flex items-center justify-center font-retro-kr text-xs shrink-0 mt-0.5 ${
+              isDone ? 'bg-[#3D2B1F] text-[#F9E076]' : 'bg-[#F9E076] text-[#3D2B1F]'
+            }">
+              ${isDone ? '✓' : idx + 1}
+            </span>
+            <p class="text-xs leading-relaxed text-[#3D2B1F] ${isDone ? 'line-through text-[#6B5344]' : ''}">
+              ${formattedStepHtml}
+            </p>
+          </div>
+        `;
+
+        li.onclick = () => {
+          if (stepSet.has(idx)) {
+            stepSet.delete(idx);
+          } else {
+            stepSet.add(idx);
+          }
+          renderStepsList();
+        };
+        stepsEl.appendChild(li);
+      });
+    }
+
+    function updateFavButtonUI() {
+      if (!selectedRecipe) return;
+      const isFav = favorites.has(selectedRecipe.id);
+      document.getElementById('fav-icon').setAttribute('fill', isFav ? '#D9383A' : 'none');
+    }
+
+    // ==================== 4. 새 레시피 카드 작성 모달/폼 로직 (파트별 입력 + 크게보기 에디터) ====================
+    const iconOptions = [
+      { key: 'cheesecake', label: '케이크' },
+      { key: 'cookie', label: '쿠키' },
+      { key: 'pancake', label: '팬케이크' },
+      { key: 'cherryPie', label: '파이' },
+      { key: 'milkshake', label: '셰이크' }
+    ];
+
+    function initIconPicker() {
+      const grid = document.getElementById('icon-picker-grid');
+      grid.innerHTML = '';
+
+      iconOptions.forEach(opt => {
+        const isSelected = selectedNewIcon === opt.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-1.5 rounded-xl border-2 border-[#3D2B1F] flex flex-col items-center justify-center transition-all cursor-pointer ${
+          isSelected ? 'bg-[#F9E076] shadow-[2px_2px_0px_#3D2B1F] -translate-y-0.5' : 'bg-[#FFFDF7] opacity-80 hover:opacity-100'
+        }`;
+        btn.innerHTML = `
+          <div class="w-9 h-9">${illustrations[opt.key]}</div>
+          <span class="text-[10px] font-retro-kr mt-0.5">${opt.label}</span>
+        `;
+        btn.onclick = () => {
+          selectedNewIcon = opt.key;
+          initIconPicker();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    // 파트(섹션) 카드 동적 생성 함수
+    function addPartSectionCard(partName = '', initialRows = []) {
+      const container = document.getElementById('new-parts-container');
+      const partIdx = container.querySelectorAll('.part-section-card').length;
+      const headerColors = ['#F9E076', '#A8D8B9', '#FFB7C5', '#E6DEC8'];
+      const bg = headerColors[partIdx % headerColors.length];
+
+      const partCard = document.createElement('div');
+      partCard.className = 'part-section-card bg-[#FFFDF7] border-2 border-[#3D2B1F] rounded-xl overflow-hidden shadow-[2px_2px_0px_#3D2B1F]';
+
+      partCard.innerHTML = `
+        <!-- 파트 이름 입력 & 삭제 헤더 -->
+        <div class="px-2.5 py-2 border-b-2 border-[#3D2B1F] flex items-center justify-between gap-2" style="background-color: ${bg}">
+          <div class="flex items-center gap-1.5 flex-1 min-w-0">
+            <span class="text-xs shrink-0">📁</span>
+            <input 
+              type="text" 
+              placeholder="파트명 (예: 브라우니용, 바치케용)" 
+              value="${partName}"
+              class="part-name-input w-full bg-[#FFFDF7] border border-[#3D2B1F] rounded-lg px-2 py-1 text-xs font-retro-kr text-[#3D2B1F] focus:outline-none"
+            />
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" class="add-ing-in-part-btn retro-btn-sm bg-[#FFFDF7] hover:bg-[#FAF5E8] text-[#3D2B1F] px-2 py-1 rounded-lg text-[10px] font-retro-kr font-bold">
+              + 재료
+            </button>
+            <button type="button" class="remove-part-btn text-[#D9383A] bg-[#FFFDF7] border border-[#3D2B1F] w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center cursor-pointer" title="파트 삭제">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- 해당 파트 내 재료 목록 -->
+        <div class="p-2.5 space-y-1.5">
+          <div class="grid grid-cols-12 gap-1 text-[10px] font-bold text-[#6B5344] px-0.5">
+            <span class="col-span-5">재료명</span>
+            <span class="col-span-3">수량</span>
+            <span class="col-span-3">단위</span>
+            <span class="col-span-1"></span>
+          </div>
+          <div class="part-ingredients-list space-y-1.5"></div>
+        </div>
+      `;
+
+      const listEl = partCard.querySelector('.part-ingredients-list');
+
+      // 파트 내부에 재료 행 추가
+      partCard.querySelector('.add-ing-in-part-btn').onclick = () => {
+        appendIngredientRowToPart(listEl, '', '', 'g');
+      };
+
+      // 파트 전체 삭제 (최소 1개 파트는 유지)
+      partCard.querySelector('.remove-part-btn').onclick = () => {
+        if (container.querySelectorAll('.part-section-card').length > 1) {
+          partCard.remove();
+        }
+      };
+
+      if (initialRows.length > 0) {
+        initialRows.forEach(r => appendIngredientRowToPart(listEl, r.name, r.amount, r.unit));
+      } else {
+        appendIngredientRowToPart(listEl, '', '', 'g');
+      }
+
+      container.appendChild(partCard);
+    }
+
+    function appendIngredientRowToPart(listEl, name = '', amount = '', unit = 'g') {
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-12 gap-1 items-center ing-input-row';
+
+      const units = ['g', 'ml', '개', '큰술', '작은술', '컵', '장'];
+      const unitOptionsHtml = units
+        .map(u => `<option value="${u}" ${u === unit ? 'selected' : ''}>${u}</option>`)
+        .join('');
+
+      row.innerHTML = `
+        <input 
+          type="text" 
+          placeholder="예: 달걀" 
+          value="${name}"
+          class="col-span-5 bg-[#FAF5E8] border border-[#3D2B1F] rounded-lg px-2 py-1.5 text-xs font-bold ing-name-field focus:outline-none focus:bg-[#F9E076]/40"
+        />
+        <input 
+          type="number" 
+          step="any" 
+          min="0"
+          placeholder="1" 
+          value="${amount}"
+          class="col-span-3 bg-[#FAF5E8] border border-[#3D2B1F] rounded-lg px-1.5 py-1.5 text-xs font-retro-serif font-bold ing-amount-field focus:outline-none focus:bg-[#F9E076]/40"
+        />
+        <select class="col-span-3 bg-[#FAF5E8] border border-[#3D2B1F] rounded-lg px-1 py-1.5 text-xs font-bold ing-unit-field cursor-pointer">
+          ${unitOptionsHtml}
+        </select>
+        <button type="button" class="col-span-1 text-[#D9383A] font-bold text-xs hover:scale-110 cursor-pointer remove-row-btn" title="재료 삭제">
+          ✕
+        </button>
+      `;
+
+      row.querySelector('.remove-row-btn').onclick = () => {
+        if (listEl.querySelectorAll('.ing-input-row').length > 1) {
+          row.remove();
+        }
+      };
+
+      listEl.appendChild(row);
+    }
+
+    // 조리 순서 단계별 카드 추가 함수
+    function addStepCardInput(text = '') {
+      const container = document.getElementById('new-steps-cards-container');
+      const stepNum = container.querySelectorAll('.step-card-row').length + 1;
+
+      const row = document.createElement('div');
+      row.className = 'step-card-row bg-[#FFFDF7] border-2 border-[#3D2B1F] rounded-xl p-2 flex items-start gap-2 shadow-[2px_2px_0px_#3D2B1F]';
+      row.innerHTML = `
+        <span class="step-num-badge w-6 h-6 rounded-full bg-[#F9E076] border border-[#3D2B1F] flex items-center justify-center font-retro-kr text-xs shrink-0 mt-1">
+          ${stepNum}
+        </span>
+        <textarea 
+          rows="2" 
+          placeholder="예: [브라우니용] 초콜릿과 버터를 중탕해 녹입니다."
+          class="step-text-field flex-1 bg-transparent text-xs leading-relaxed text-[#3D2B1F] focus:outline-none resize-y"
+        >${text}</textarea>
+        <button type="button" class="remove-step-btn text-[#D9383A] font-bold text-xs px-1 mt-1 cursor-pointer" title="단계 삭제">
+          ✕
+        </button>
+      `;
+
+      row.querySelector('.remove-step-btn').onclick = () => {
+        if (container.querySelectorAll('.step-card-row').length > 1) {
+          row.remove();
+          renumberStepCards();
+        }
+      };
+
+      container.appendChild(row);
+    }
+
+    function renumberStepCards() {
+      const badges = document.querySelectorAll('#new-steps-cards-container .step-num-badge');
+      badges.forEach((b, i) => {
+        b.textContent = i + 1;
+      });
+    }
+
+    // 조리 순서 입력 모드 전환 (단계별 카드 <-> 줄노트 일괄쓰기 동기화)
+    function switchStepEditorMode(mode) {
+      if (stepEditorMode === mode) return;
+
+      const cardsDiv = document.getElementById('steps-cards-editor');
+      const notepadDiv = document.getElementById('steps-notepad-editor');
+      const cardsBtn = document.getElementById('step-mode-cards-btn');
+      const notepadBtn = document.getElementById('step-mode-notepad-btn');
+      const textarea = document.getElementById('new-steps-textarea');
+      const cardsContainer = document.getElementById('new-steps-cards-container');
+
+      if (mode === 'notepad') {
+        const lines = Array.from(cardsContainer.querySelectorAll('.step-text-field'))
+          .map(t => t.value.trim())
+          .filter(Boolean);
+        textarea.value = lines.join('\n');
+
+        cardsDiv.classList.add('hidden');
+        notepadDiv.classList.remove('hidden');
+        notepadBtn.classList.replace('bg-[#FFFDF7]', 'bg-[#A8D8B9]');
+        notepadBtn.classList.add('font-bold');
+        cardsBtn.classList.replace('bg-[#A8D8B9]', 'bg-[#FFFDF7]');
+        cardsBtn.classList.remove('font-bold');
+      } else {
+        const lines = textarea.value
+          .split('\n')
+          .map(s => s.replace(/^\d+\.\s*/, '').trim())
+          .filter(Boolean);
+        cardsContainer.innerHTML = '';
+        if (lines.length > 0) {
+          lines.forEach(line => addStepCardInput(line));
+        } else {
+          addStepCardInput('');
+        }
+
+        notepadDiv.classList.add('hidden');
+        cardsDiv.classList.remove('hidden');
+        cardsBtn.classList.replace('bg-[#FFFDF7]', 'bg-[#A8D8B9]');
+        cardsBtn.classList.add('font-bold');
+        notepadBtn.classList.replace('bg-[#A8D8B9]', 'bg-[#FFFDF7]');
+        notepadBtn.classList.remove('font-bold');
+      }
+
+      stepEditorMode = mode;
+    }
+
+    // 크게보기(전체화면 작업대) 토글 함수
+    function setEditorExpanded(expand) {
+      isEditorExpanded = expand;
+      const appFrame = document.getElementById('app-frame');
+      const grid = document.getElementById('create-workbench-grid');
+      const iconEl = document.getElementById('expand-btn-icon');
+      const labelEl = document.getElementById('expand-btn-label');
+      const modeBadge = document.getElementById('editor-mode-badge');
+      const textarea = document.getElementById('new-steps-textarea');
+
+      if (isEditorExpanded) {
+        appFrame.classList.add('expanded-editor');
+        grid.classList.remove('grid-cols-1');
+        grid.classList.add('grid-cols-1', 'md:grid-cols-2');
+        iconEl.textContent = '⤡';
+        labelEl.textContent = '기본크기';
+        modeBadge.textContent = '🖥️ 크게보기 작업대 (2단 넓게 쓰기)';
+        modeBadge.style.backgroundColor = '#A8D8B9';
+        textarea.rows = 15;
+      } else {
+        appFrame.classList.remove('expanded-editor');
+        grid.classList.remove('md:grid-cols-2');
+        iconEl.textContent = '⤢';
+        labelEl.textContent = '크게보기';
+        modeBadge.textContent = '표준 카드 뷰';
+        modeBadge.style.backgroundColor = '#F9E076';
+        textarea.rows = 10;
+      }
+    }
+
+    function openCreateForm() {
+      editingRecipeId = null;
+      document.getElementById('create-view-title').textContent = '✍️ 새 인덱스 카드 작성';
+      document.getElementById('submit-recipe-btn').innerHTML = '<span>🗂️ 레시피 카드 상자에 저장하기</span>';
+      document.getElementById('create-error-banner').classList.add('hidden');
+      document.getElementById('new-title').value = '';
+      document.getElementById('new-category').value = '베이킹';
+      document.getElementById('new-time').value = '55분';
+      document.getElementById('new-desc').value = '';
+      document.getElementById('new-tip').value = '';
+      selectedNewIcon = 'cheesecake';
+      initIconPicker();
+
+      const partsContainer = document.getElementById('new-parts-container');
+      partsContainer.innerHTML = '';
+      addPartSectionCard('파트 1 (예: 브라우니용)', [
+        { name: '다크 초콜릿', amount: '100', unit: 'g' },
+        { name: '달걀', amount: '1', unit: '개' }
+      ]);
+      addPartSectionCard('파트 2 (예: 바치케용)', [
+        { name: '크림치즈', amount: '250', unit: 'g' },
+        { name: '달걀', amount: '2', unit: '개' }
+      ]);
+
+      stepEditorMode = 'cards';
+      document.getElementById('steps-notepad-editor').classList.add('hidden');
+      document.getElementById('steps-cards-editor').classList.remove('hidden');
+      document.getElementById('step-mode-cards-btn').classList.replace('bg-[#FFFDF7]', 'bg-[#A8D8B9]');
+      document.getElementById('step-mode-notepad-btn').classList.replace('bg-[#A8D8B9]', 'bg-[#FFFDF7]');
+
+      const stepsCardsContainer = document.getElementById('new-steps-cards-container');
+      stepsCardsContainer.innerHTML = '';
+      addStepCardInput('');
+      addStepCardInput('');
+
+      setEditorExpanded(true);
+
+      document.getElementById('main-view').classList.add('hidden');
+      const createView = document.getElementById('create-view');
+      createView.classList.remove('hidden');
+      createView.classList.add('flex');
+      createView.querySelector('.custom-scroll').scrollTop = 0;
+    }
+
+    function openEditForm(recipe) {
+      if (!recipe) return;
+      editingRecipeId = recipe.id;
+      document.getElementById('create-view-title').textContent = '✏️ 레시피 카드 수정';
+      document.getElementById('submit-recipe-btn').innerHTML = '<span>💾 수정한 레시피 저장하기</span>';
+      document.getElementById('create-error-banner').classList.add('hidden');
+
+      document.getElementById('new-title').value = recipe.title || '';
+      document.getElementById('new-category').value = recipe.category || '베이킹';
+      document.getElementById('new-time').value = recipe.time || '30분';
+      document.getElementById('new-desc').value = recipe.description || '';
+      document.getElementById('new-tip').value = recipe.tip || '';
+      selectedNewIcon = recipe.iconKey || 'cheesecake';
+      initIconPicker();
+
+      const partsContainer = document.getElementById('new-parts-container');
+      partsContainer.innerHTML = '';
+      const normalized = normalizeRecipeParts(recipe);
+      normalized.parts.forEach((part) => {
+        addPartSectionCard(part.partName, part.ingredients);
+      });
+
+      stepEditorMode = 'cards';
+      document.getElementById('steps-notepad-editor').classList.add('hidden');
+      document.getElementById('steps-cards-editor').classList.remove('hidden');
+      document.getElementById('step-mode-cards-btn').classList.replace('bg-[#FFFDF7]', 'bg-[#A8D8B9]');
+      document.getElementById('step-mode-notepad-btn').classList.replace('bg-[#A8D8B9]', 'bg-[#FFFDF7]');
+
+      const stepsCardsContainer = document.getElementById('new-steps-cards-container');
+      stepsCardsContainer.innerHTML = '';
+      normalized.steps.forEach((step) => addStepCardInput(step));
+
+      setEditorExpanded(true);
+
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('flex');
+      document.getElementById('main-view').classList.add('hidden');
+      const createView = document.getElementById('create-view');
+      createView.classList.remove('hidden');
+      createView.classList.add('flex');
+      createView.querySelector('.custom-scroll').scrollTop = 0;
+    }
+
+    function closeCreateForm() {
+      const wasEditing = editingRecipeId;
+      editingRecipeId = null;
+      setEditorExpanded(false);
+      const createView = document.getElementById('create-view');
+      createView.classList.add('hidden');
+      createView.classList.remove('flex');
+      if (wasEditing && selectedRecipe && selectedRecipe.id === wasEditing) {
+        const detailView = document.getElementById('detail-view');
+        detailView.classList.remove('hidden');
+        detailView.classList.add('flex');
+      } else {
+        document.getElementById('main-view').classList.remove('hidden');
+      }
+    }
+
+    function handleSaveNewRecipe(e) {
+      if (e) e.preventDefault();
+
+      const title = document.getElementById('new-title').value.trim();
+      const category = document.getElementById('new-category').value;
+      const time = document.getElementById('new-time').value.trim() || '30분';
+      const desc = document.getElementById('new-desc').value.trim() || '파트별로 정교하게 계량해 만든 나만의 빈티지 주방 레시피입니다.';
+      const tip = document.getElementById('new-tip').value.trim() || '특정 파트의 재료 보유량을 상단 계산기에 입력하면 모든 파트의 재료가 동일한 배율로 자동 환산됩니다!';
+
+      const partCards = document.querySelectorAll('#new-parts-container .part-section-card');
+      const parsedParts = [];
+      let totalIngredientCount = 0;
+
+      partCards.forEach((card, idx) => {
+        const rawPartName = card.querySelector('.part-name-input').value.trim();
+        const partName = rawPartName || `파트 ${idx + 1}`;
+        const rows = card.querySelectorAll('.ing-input-row');
+        const ingredients = [];
+
+        rows.forEach(row => {
+          const name = row.querySelector('.ing-name-field').value.trim();
+          const amount = parseFloat(row.querySelector('.ing-amount-field').value);
+          const unit = row.querySelector('.ing-unit-field').value;
+          if (name && !isNaN(amount) && amount > 0) {
+            ingredients.push({ name, amount, unit });
+            totalIngredientCount++;
+          }
+        });
+
+        if (ingredients.length > 0) {
+          parsedParts.push({ partName, ingredients });
+        }
+      });
+
+      if (!title || totalIngredientCount === 0) {
+        document.getElementById('create-error-banner').classList.remove('hidden');
+        return;
+      }
+
+      let steps = [];
+      if (stepEditorMode === 'notepad') {
+        steps = document.getElementById('new-steps-textarea').value
+          .split('\n')
+          .map(s => s.replace(/^\d+\.\s*/, '').trim())
+          .filter(Boolean);
+      } else {
+        steps = Array.from(document.querySelectorAll('#new-steps-cards-container .step-text-field'))
+          .map(t => t.value.trim())
+          .filter(Boolean);
+      }
+      if (steps.length === 0) {
+        steps = ['파트별로 계량한 재료를 순서대로 섞어 맛있게 조리합니다.'];
+      }
+
+      const stampColors = {
+        '베이킹': '#A8D8B9',
+        '브런치': '#F9E076',
+        '식사류': '#FFD1A9',
+        '디저트': '#D9383A'
+      };
+
+      if (editingRecipeId) {
+        const targetIdx = recipes.findIndex(r => r.id === editingRecipeId);
+        if (targetIdx !== -1) {
+          const existing = recipes[targetIdx];
+          const updatedRecipe = {
+            ...existing,
+            category,
+            title,
+            time,
+            stampColor: stampColors[category] || '#F9E076',
+            iconKey: selectedNewIcon,
+            description: desc,
+            parts: parsedParts,
+            steps,
+            tip
+          };
+          recipes[targetIdx] = updatedRecipe;
+          saveCustomRecipesToStorage();
+          editingRecipeId = null;
+          closeCreateForm();
+          renderCategoryTabs();
+          renderRecipeList();
+          openRecipeDetail(updatedRecipe);
+          return;
+        }
+      }
+
+      const nextNum = String(recipes.length + 1).padStart(2, '0');
+      const newRecipeObj = {
+        id: 'custom-' + Date.now(),
+        number: nextNum,
+        category,
+        title,
+        engTitle: 'Custom Layered Kitchen Recipe',
+        time,
+        stampColor: stampColors[category] || '#F9E076',
+        iconKey: selectedNewIcon,
+        isCustom: true,
+        description: desc,
+        parts: parsedParts,
+        steps,
+        tip
+      };
+
+      recipes.unshift(newRecipeObj);
+      saveCustomRecipesToStorage();
+
+      closeCreateForm();
+      currentCategory = '전체';
+      renderCategoryTabs();
+      renderRecipeList();
+      openRecipeDetail(newRecipeObj);
+    }
+
+    // ==================== 5. 백업(내보내기) / 복원(불러오기) ====================
+    function exportBackupFile() {
+      const customRecipes = recipes.filter(r => r.isCustom);
+      const payload = {
+        app: "Belian's Recipe Box",
+        exportedAt: new Date().toISOString(),
+        customRecipes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.download = `belians-recipes-backup-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.customRecipes) ? parsed.customRecipes : null);
+          if (!list) {
+            alert('올바른 레시피 백업 파일(.json)이 아닙니다.');
+            return;
+          }
+          const normalizedList = list.map(item => ({
+            ...normalizeRecipeParts(item),
+            isCustom: true
+          }));
+          const existingIds = new Set(recipes.map(r => r.id));
+          let addedCount = 0;
+          normalizedList.forEach(item => {
+            if (!existingIds.has(item.id)) {
+              recipes.unshift(item);
+              addedCount++;
+            }
+          });
+          saveCustomRecipesToStorage();
+          renderRecipeList();
+          alert(`복원 완료! ${addedCount}개의 레시피 카드를 불러왔어요.`);
+        } catch (err) {
+          alert('파일을 읽는 중 오류가 발생했어요. 올바른 .json 파일인지 확인해 주세요.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== 이벤트 리스너 바인딩 ====================
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search');
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderRecipeList();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderRecipeList();
+    });
+
+    document.getElementById('back-btn').addEventListener('click', () => {
+      const detailView = document.getElementById('detail-view');
+      detailView.classList.add('hidden');
+      detailView.classList.remove('flex');
+      document.getElementById('main-view').classList.remove('hidden');
+      renderRecipeList();
+    });
+
+    document.getElementById('favorite-btn').addEventListener('click', () => {
+      if (!selectedRecipe) return;
+      if (favorites.has(selectedRecipe.id)) {
+        favorites.delete(selectedRecipe.id);
+      } else {
+        favorites.add(selectedRecipe.id);
+      }
+      updateFavButtonUI();
+    });
+
+    document.getElementById('delete-recipe-btn').addEventListener('click', () => {
+      if (!selectedRecipe || !selectedRecipe.isCustom) return;
+      recipes = recipes.filter(r => r.id !== selectedRecipe.id);
+      saveCustomRecipesToStorage();
+      document.getElementById('back-btn').click();
+    });
+
+    document.getElementById('reset-ingredients-btn').addEventListener('click', () => {
+      if (!selectedRecipe) return;
+      checkedIngredients[selectedRecipe.id] = new Set();
+      renderIngredientsList();
+    });
+
+    document.getElementById('open-create-btn').addEventListener('click', openCreateForm);
+    document.getElementById('edit-recipe-btn').addEventListener('click', () => openEditForm(selectedRecipe));
+    document.getElementById('cancel-create-btn').addEventListener('click', closeCreateForm);
+    document.getElementById('toggle-expand-editor-btn').addEventListener('click', () => {
+      setEditorExpanded(!isEditorExpanded);
+    });
+    document.getElementById('add-part-section-btn').addEventListener('click', () => {
+      const count = document.querySelectorAll('#new-parts-container .part-section-card').length + 1;
+      addPartSectionCard(`파트 ${count}`, [{ name: '', amount: '', unit: 'g' }]);
+    });
+    document.getElementById('add-step-card-btn').addEventListener('click', () => addStepCardInput(''));
+    document.getElementById('step-mode-cards-btn').addEventListener('click', () => switchStepEditorMode('cards'));
+    document.getElementById('step-mode-notepad-btn').addEventListener('click', () => switchStepEditorMode('notepad'));
+    document.getElementById('save-recipe-btn').addEventListener('click', handleSaveNewRecipe);
+    document.getElementById('create-recipe-form').addEventListener('submit', handleSaveNewRecipe);
+
+    document.getElementById('export-backup-btn').addEventListener('click', exportBackupFile);
+    document.getElementById('import-backup-btn').addEventListener('click', () => {
+      document.getElementById('import-backup-input').click();
+    });
+    document.getElementById('import-backup-input').addEventListener('change', (e) => {
+      importBackupFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    // ==================== 초기 실행 ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedTheme = 'theme-default';
+      try {
+        savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'theme-default';
+      } catch (e) {
+        savedTheme = 'theme-default';
+      }
+      applyRetroTheme(savedTheme);
+      loadRecipesFromStorage();
+      renderCategoryTabs();
+      renderRecipeList();
+    });
+  </script>
+</body>
+</html>
